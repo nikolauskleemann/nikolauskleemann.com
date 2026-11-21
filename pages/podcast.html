@@ -4,18 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Podcast | Nikolaus Kleemann</title>
-  <meta name="description" content="Beyond Busy – Ein Podcast über Führung unter Druck, Klarheit und Präsenz.">
+  <meta name="description" content="Nik Kleemann als Podcast-Gast in über einem Dutzend Formaten – und Gastgeber des Podcasts Beyond Busy.">
   <link rel="icon" type="image/png" href="../img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .eyebrow { color: var(--color-accent); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: var(--fs-small); margin-bottom: var(--space-sm); display: block; }
+    .pod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--space-lg); }
+    .pod-card { display: flex; flex-direction: column; background: var(--color-white); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-md); text-decoration: none; transition: transform .3s ease, box-shadow .3s ease; }
+    .pod-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .pod-card__cover { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: var(--color-gray-200); }
+    .pod-card__body { display: flex; flex-direction: column; gap: 4px; padding: var(--space-md); flex: 1; }
+    .pod-card__title { font-size: var(--fs-body); font-weight: 700; line-height: 1.3; color: var(--color-primary); }
+    .pod-card__show { font-size: var(--fs-small); color: var(--color-gray-500); margin-top: auto; padding-top: var(--space-xs); }
+  </style>
 </head>
 <body>
   <header class="site-header" id="header">
     <div class="header-inner">
       <a href="../index.html" class="site-logo">Nikolaus Kleemann<span>.</span></a>
-            <nav class="main-nav" id="mainNav">
+      <nav class="main-nav" id="mainNav">
         <a href="../index.html">Home</a>
         <a href="../index.html#keynote">Keynote</a>
         <a href="../index.html#stimmen">Stimmen</a>
@@ -30,149 +40,138 @@
   <section class="hero hero--subpage">
     <div class="container">
       <div class="hero__content fade-in">
-        <h1 class="hero__headline">Beyond Busy</h1>
-        <p class="hero__subline" style="font-size: var(--fs-h3); font-weight: 600; margin-bottom: var(--space-sm);">Leadership unter Druck.</p>
-        <p class="hero__subline">Ein Podcast über Führung in Situationen, in denen es darauf ankommt. Über Klarheit, wenn Entscheidungen komplex werden. Über Präsenz, wenn Druck entsteht. Und über Verbindung, wenn Zusammenarbeit entscheidend ist.</p>
+        <span class="eyebrow">Podcast</span>
+        <h1 class="hero__headline">Zu Gast – und Gastgeber.</h1>
+        <p class="hero__subline">In über einem Dutzend Formaten war ich zu Gast. Und mit „Beyond Busy" habe ich meinen eigenen Podcast.</p>
       </div>
     </div>
   </section>
 
-  <!-- EINORDNUNG -->
-  <section class="section">
-    <div class="container container--narrow">
-      <div class="fade-in">
-        <h2 class="section__headline">Für Führungspersönlichkeiten, die mehr wollen als nur funktionieren</h2>
-        <div class="text-block">
-          <p>Viele Führungskräfte sind stark im Tun. Doch unter Druck zeigt sich, ob Führung wirklich wirksam ist.</p>
-          <p>Beyond Busy richtet sich an Entscheider:innen, die:</p>
-          <ul class="highlight-list">
-            <li>klarer führen wollen</li>
-            <li>unter Druck stabil bleiben möchten</li>
-            <li>ihre Wirkung bewusst gestalten wollen</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- THEMEN -->
-  <section class="section section--light">
-    <div class="container container--narrow">
-      <div class="fade-in">
-        <h2 class="section__headline">Themen</h2>
-        <ul class="highlight-list">
-          <li>Führung unter Druck</li>
-          <li>Präsenz als Führungsfaktor</li>
-          <li>Entscheidungsfähigkeit in komplexen Situationen</li>
-          <li>Verbindung in Führungsteams</li>
-          <li>Stabilität in dynamischen Umfeldern</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- EPISODEN -->
+  <!-- 1 · GASTAUFTRITTE -->
   <section class="section">
     <div class="container">
       <div class="section__header fade-in">
-        <h2 class="section__headline">Aktuelle Episoden</h2>
+        <span class="eyebrow">Gastauftritte</span>
+        <h2 class="section__headline">Zu Gast in anderen Podcasts</h2>
+        <p class="section__subline">Gespräche über Bewegung, Präsenz und Veränderung – von der jüngsten zur ältesten Folge.</p>
       </div>
-      <div class="fade-in">
-        <div class="podcast-embed">
-          <iframe style="border-radius:12px" src="https://open.spotify.com/embed/show/2nxd81wS1pFxsLzvrIv1yI?utm_source=generator&theme=0" width="100%" height="352" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-        </div>
-        <div style="display: flex; gap: var(--space-md); margin-top: var(--space-md); flex-wrap: wrap;">
-          <a href="https://podcasts.apple.com/at/podcast/beyond-busy/id1655949628" target="_blank" rel="noopener" class="btn btn--outline-dark" style="font-size: var(--fs-small);">Apple Podcasts</a>
-          <a href="https://www.youtube.com/@beyondbusy.podcast" target="_blank" rel="noopener" class="btn btn--outline-dark" style="font-size: var(--fs-small);">YouTube</a>
-        </div>
-        <p style="margin-top: var(--space-md); color: var(--color-gray-500); font-size: var(--fs-small);">Neue Episoden erscheinen regelmäßig.</p>
+      <div class="pod-grid fade-in">
+        <a href="https://open.spotify.com/episode/1qbFgueMGIo6aACcAmNgZb" target="_blank" rel="noopener" class="pod-card">
+          <img class="pod-card__cover" src="https://i.scdn.co/image/ab67656300005f1fc789efdfa38f7e2bf56ee5ae" alt="House of Good Vibes" loading="lazy" width="300" height="300">
+          <div class="pod-card__body">
+            <span class="pod-card__title">#99 Durchs Leben tanzen: Warum Bewegung vor dem Gefühl kommt</span>
+            <span class="pod-card__show">House of Good Vibes</span>
+          </div>
+        </a>
+        <a href="https://open.spotify.com/episode/0qpv1ZEPKFw07OwWO2Bkvk" target="_blank" rel="noopener" class="pod-card">
+          <img class="pod-card__cover" src="https://i.scdn.co/image/ab67656300005f1fc19cb277c105340a452ae0dc" alt="Business trifft Bewusstsein" loading="lazy" width="300" height="300">
+          <div class="pod-card__body">
+            <span class="pod-card__title">Wie bin ich glücklich und ein Licht für andere?</span>
+            <span class="pod-card__show">Business trifft Bewusstsein</span>
+          </div>
+        </a>
+        <a href="https://open.spotify.com/episode/5v4t9nt2pYQOpUZLMUfjtw" target="_blank" rel="noopener" class="pod-card">
+          <img class="pod-card__cover" src="https://i.scdn.co/image/ab6772ab000015be65865120e062a520ff8cdfe4" alt="Wunderpille Bewegung" loading="lazy" width="300" height="300">
+          <div class="pod-card__body">
+            <span class="pod-card__title">Folge 45 – Vom Tanzparkett ins Business: Die Kunst der High Performance</span>
+            <span class="pod-card__show">Wunderpille Bewegung</span>
+          </div>
+        </a>
+        <a href="https://open.spotify.com/episode/3Cm7yFRn6H0xBVPpNxVUK2" target="_blank" rel="noopener" class="pod-card">
+          <img class="pod-card__cover" src="https://i.scdn.co/image/ab67656300005f1f724596905306206947ee537f" alt="Lebenswege Podcast" loading="lazy" width="300" height="300">
+          <div class="pod-card__body">
+            <span class="pod-card__title">#186 – Vom Leistungssport zum Energy Strategist</span>
+            <span class="pod-card__show">Lebenswege Podcast</span>
+          </div>
+        </a>
+        <a href="https://open.spotify.com/episode/6ojOat0EE2tw6CtcjEPdDF" target="_blank" rel="noopener" class="pod-card">
+          <img class="pod-card__cover" src="https://i.scdn.co/image/ab67656300005f1f67b1f787674d4e492c2016d8" alt="Mobbing ist kein Kavaliersdelikt" loading="lazy" width="300" height="300">
+          <div class="pod-card__body">
+            <span class="pod-card__title">#58 – Mobbing in der Schule</span>
+            <span class="pod-card__show">Mobbing ist kein Kavaliersdelikt</span>
+          </div>
+        </a>
+        <a href="https://open.spotify.com/episode/6pvqvYOs3AT4lkF61H8hNo" target="_blank" rel="noopener" class="pod-card">
+          <img class="pod-card__cover" src="https://i.scdn.co/image/ab67656300005f1fd8f0f431797b655fbe5df332" alt="ungeschminkt" loading="lazy" width="300" height="300">
+          <div class="pod-card__body">
+            <span class="pod-card__title">034 – Vom Tanzparkett ins Leben</span>
+            <span class="pod-card__show">ungeschminkt</span>
+          </div>
+        </a>
+        <a href="https://open.spotify.com/episode/5VL1jZ1zb6FAA7m5Sp7JhU" target="_blank" rel="noopener" class="pod-card">
+          <img class="pod-card__cover" src="https://i.scdn.co/image/ab67656300005f1f25c3089598afa72e478fc97a" alt="#Elevatortalks" loading="lazy" width="300" height="300">
+          <div class="pod-card__body">
+            <span class="pod-card__title">#elevatortalks_UpWhereWeBelong mit Nik Kleemann</span>
+            <span class="pod-card__show">#Elevatortalks</span>
+          </div>
+        </a>
+        <a href="https://open.spotify.com/episode/2fPwTW7lRVUehuRSiagGBP" target="_blank" rel="noopener" class="pod-card">
+          <img class="pod-card__cover" src="https://i.scdn.co/image/ab67656300005f1fa1e47295c279818d26c4fefe" alt="SANUSPLANET Podcast" loading="lazy" width="300" height="300">
+          <div class="pod-card__body">
+            <span class="pod-card__title">Episode 86 – Peak Performance neu beleuchtet</span>
+            <span class="pod-card__show">SANUSPLANET Podcast</span>
+          </div>
+        </a>
+        <a href="https://open.spotify.com/episode/6oezPMYWSroJAeHKNm9AX9" target="_blank" rel="noopener" class="pod-card">
+          <img class="pod-card__cover" src="https://i.scdn.co/image/ab6772ab000015bed196bdb5fd4819b256cdd9fc" alt="Dein Conscious Podcast" loading="lazy" width="300" height="300">
+          <div class="pod-card__body">
+            <span class="pod-card__title">NIK KLEEMANN: „A GUADE MISCHUNG&quot; – #22</span>
+            <span class="pod-card__show">Dein Conscious Podcast</span>
+          </div>
+        </a>
+        <a href="https://open.spotify.com/episode/1HiCedNJExPpVYj3hH0daa" target="_blank" rel="noopener" class="pod-card">
+          <img class="pod-card__cover" src="https://i.scdn.co/image/ab67656300005f1fbd2da7900eb24d3d86f055e9" alt="Melinda-Health" loading="lazy" width="300" height="300">
+          <div class="pod-card__body">
+            <span class="pod-card__title">mehr Energie für Dich⚡️ mit Nik Kleemann</span>
+            <span class="pod-card__show">Melinda-Health</span>
+          </div>
+        </a>
+        <a href="https://open.spotify.com/episode/7M2NFimh8V7I75hNs5KDFQ" target="_blank" rel="noopener" class="pod-card">
+          <img class="pod-card__cover" src="https://i.scdn.co/image/ab6772ab000015beb244fafd783f562d372ab0a9" alt="Tell your Story Podcast" loading="lazy" width="300" height="300">
+          <div class="pod-card__body">
+            <span class="pod-card__title">#38 – Energie, Fokus, Veränderung</span>
+            <span class="pod-card__show">Tell your Story Podcast</span>
+          </div>
+        </a>
+        <a href="https://open.spotify.com/episode/1fx80zsT9bfSQ8NFnwmhR8" target="_blank" rel="noopener" class="pod-card">
+          <img class="pod-card__cover" src="https://i.scdn.co/image/ab67656300005f1fe2c1fa0646d9a837a048768e" alt="Entscheidung für ein Leben vor dem Tod" loading="lazy" width="300" height="300">
+          <div class="pod-card__body">
+            <span class="pod-card__title">#36 – Interview: Mit dem Van in ein neues Leben!</span>
+            <span class="pod-card__show">Entscheidung für ein Leben vor dem Tod</span>
+          </div>
+        </a>
+        <a href="https://open.spotify.com/episode/0TJaGnvKzUZ0DsNhJ4DPt4" target="_blank" rel="noopener" class="pod-card">
+          <img class="pod-card__cover" src="https://i.scdn.co/image/ab6772ab000015beaff66fb6e8d4ffab7afe1367" alt="NEXT TRY – Zwa Dudes a Brettl" loading="lazy" width="300" height="300">
+          <div class="pod-card__body">
+            <span class="pod-card__title">EP 34 – Speaker, Athletik- &amp; Mentaltrainer</span>
+            <span class="pod-card__show">NEXT TRY – Zwa Dudes a Brettl</span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ANSATZ IM PODCAST -->
-  <section class="section section--light">
-    <div class="container container--narrow">
-      <div class="fade-in">
-        <h2 class="section__headline">Keine Theorie. Sondern Perspektive.</h2>
-        <div class="text-block">
-          <p>Der Podcast basiert nicht auf Modellen oder Konzepten, sondern auf realen Erfahrungen aus Führung, Leistung und Zusammenarbeit.</p>
-          <p>Im Fokus stehen:</p>
-          <ul class="highlight-list">
-            <li>klare Gedanken statt Buzzwords</li>
-            <li>konkrete Perspektiven statt abstrakter Theorie</li>
-            <li>unmittelbare Relevanz für den Führungsalltag</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- GASTAUFTRITTE -->
-  <section class="section">
+  <!-- 2 · BEYOND BUSY -->
+  <section class="section section--dark">
     <div class="container">
-      <div class="section__header fade-in">
-        <h2 class="section__headline">Gespräche in anderen Formaten</h2>
-        <p class="section__subline">Zusätzlich zu Beyond Busy teile ich meine Perspektiven als Gesprächspartner in verschiedenen Podcasts und Formaten.</p>
-      </div>
-      <div class="episode-grid fade-in">
-        <a href="https://open.spotify.com/episode/5v4t9nt2pYQOpUZLMUfjtw" target="_blank" rel="noopener" class="episode-card">
-          <span class="episode-card__date">09.12.2025</span>
-          <span class="episode-card__title">Auf Spotify anhören</span>
-        </a>
-        <a href="https://open.spotify.com/episode/3Cm7yFRn6H0xBVPpNxVUK2" target="_blank" rel="noopener" class="episode-card">
-          <span class="episode-card__date">09.12.2024</span>
-          <span class="episode-card__title">Auf Spotify anhören</span>
-        </a>
-        <a href="https://open.spotify.com/episode/6ojOat0EE2tw6CtcjEPdDF" target="_blank" rel="noopener" class="episode-card">
-          <span class="episode-card__date">05.12.2024</span>
-          <span class="episode-card__title">Auf Spotify anhören</span>
-        </a>
-        <a href="https://open.spotify.com/episode/6pvqvYOs3AT4lkF61H8hNo" target="_blank" rel="noopener" class="episode-card">
-          <span class="episode-card__date">11.06.2024</span>
-          <span class="episode-card__title">Auf Spotify anhören</span>
-        </a>
-        <a href="https://open.spotify.com/episode/5VL1jZ1zb6FAA7m5Sp7JhU" target="_blank" rel="noopener" class="episode-card">
-          <span class="episode-card__date">03.06.2024</span>
-          <span class="episode-card__title">Auf Spotify anhören</span>
-        </a>
-        <a href="https://open.spotify.com/episode/2fPwTW7lRVUehuRSiagGBP" target="_blank" rel="noopener" class="episode-card">
-          <span class="episode-card__date">08.05.2024</span>
-          <span class="episode-card__title">Auf Spotify anhören</span>
-        </a>
-        <a href="https://open.spotify.com/episode/6oezPMYWSroJAeHKNm9AX9" target="_blank" rel="noopener" class="episode-card">
-          <span class="episode-card__date">03.05.2024</span>
-          <span class="episode-card__title">Auf Spotify anhören</span>
-        </a>
-        <a href="https://open.spotify.com/episode/1HiCedNJExPpVYj3hH0daa" target="_blank" rel="noopener" class="episode-card">
-          <span class="episode-card__date">26.04.2024</span>
-          <span class="episode-card__title">Auf Spotify anhören</span>
-        </a>
-        <a href="https://open.spotify.com/episode/7M2NFimh8V7I75hNs5KDFQ" target="_blank" rel="noopener" class="episode-card">
-          <span class="episode-card__date">19.02.2024</span>
-          <span class="episode-card__title">Auf Spotify anhören</span>
-        </a>
-        <a href="https://open.spotify.com/episode/1fx80zsT9bfSQ8NFnwmhR8" target="_blank" rel="noopener" class="episode-card">
-          <span class="episode-card__date">09.08.2023</span>
-          <span class="episode-card__title">Auf Spotify anhören</span>
-        </a>
-        <a href="https://open.spotify.com/episode/0TJaGnvKzUZ0DsNhJ4DPt4" target="_blank" rel="noopener" class="episode-card">
-          <span class="episode-card__date">30.05.2023</span>
-          <span class="episode-card__title">Auf Spotify anhören</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- WARUM BEYOND BUSY -->
-  <section class="section section--light">
-    <div class="container container--text" style="text-align: center;">
-      <div class="fade-in">
-        <h2 class="section__headline">Warum Beyond Busy</h2>
-        <div class="text-block" style="margin: 0 auto;">
-          <p>Führung wird oft über Methoden erklärt. In der Realität entscheidet jedoch der Zustand, aus dem heraus geführt wird.</p>
-          <p><strong>Beyond Busy macht genau das sichtbar.</strong></p>
-          <p>Für mehr Klarheit. Für bessere Entscheidungen. Und für Führung, die wirkt.</p>
+      <div class="two-col">
+        <div class="fade-in">
+          <span class="eyebrow">Mein Podcast</span>
+          <h2 class="section__headline">Beyond Busy</h2>
+          <div class="text-block">
+            <p>Ein Podcast über Führung in anspruchsvollen Situationen – über Klarheit unter Druck, Präsenz statt Reaktion und darüber, was wirksam macht, wenn es darauf ankommt.</p>
+            <p>Hier die aktuellste Folge – direkt reinhören:</p>
+          </div>
+          <div class="btn-group" style="margin-top: var(--space-md);">
+            <a href="https://open.spotify.com/show/2nxd81wS1pFxsLzvrIv1yI" target="_blank" rel="noopener" class="btn btn--outline">Spotify</a>
+            <a href="https://podcasts.apple.com/at/podcast/beyond-busy/id1655949628" target="_blank" rel="noopener" class="btn btn--outline">Apple Podcasts</a>
+            <a href="https://www.youtube.com/@beyondbusy.podcast" target="_blank" rel="noopener" class="btn btn--outline">YouTube</a>
+          </div>
+        </div>
+        <div class="fade-in">
+          <div class="podcast-embed">
+            <iframe style="border-radius:12px" src="https://open.spotify.com/embed/show/2nxd81wS1pFxsLzvrIv1yI?utm_source=generator&theme=0" width="100%" height="352" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+          </div>
         </div>
       </div>
     </div>
@@ -180,11 +179,10 @@
 
   <section class="cta-section">
     <div class="container fade-in">
-      <h2>Wenn Sie tiefer einsteigen wollen</h2>
-      <p>Der Podcast gibt Einblicke. Die eigentliche Arbeit beginnt im Gespräch.</p>
+      <h2>Ihr Event als nächste Bühne?</h2>
+      <p>Wenn ich auch Ihr Publikum in Bewegung bringen soll, lassen Sie uns sprechen.</p>
       <div class="btn-group" style="justify-content: center;">
-        <a href="kontakt.html" class="btn btn--primary">Anfrage stellen</a>
-        <a href="kontakt.html" class="btn btn--outline">Erstgespräch vereinbaren</a>
+        <a href="../index.html#anfrage" class="btn btn--primary">Termin anfragen</a>
       </div>
     </div>
   </section>
@@ -193,7 +191,7 @@
     <div class="container">
       <div class="footer-inner">
         <div><div class="footer__brand">Nikolaus Kleemann</div><p class="footer__tagline">Veränderung ist Bewegung.</p></div>
-        <div class="footer__links"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div>
+        <div class="footer__links"><a href="podcast.html">Podcast</a><a href="ueber-mich.html">Über mich</a><a href="impressum.html">Impressum</a><a href="agb.html">AGB</a><a href="datenschutz.html">Datenschutz</a></div>
       </div>
       <div class="footer__bottom">
         <span>&copy; 2026 Nikolaus Kleemann. Alle Rechte vorbehalten.</span>

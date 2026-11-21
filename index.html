@@ -41,6 +41,12 @@
     .stage-list { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-sm) var(--space-md); }
     .stage-chip { font-size: var(--fs-body); font-weight: 600; color: var(--color-primary); background: var(--color-white); border: 1px solid var(--color-gray-200); border-radius: 999px; padding: 0.65rem 1.5rem; box-shadow: var(--shadow-sm); }
 
+    /* Bühnen – Logo-Wand */
+    .logo-wall { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-lg) var(--space-2xl); }
+    .logo-wall a, .logo-wall span.logo-item { display: inline-flex; align-items: center; }
+    .logo-wall img { max-height: 54px; width: auto; filter: grayscale(100%) opacity(0.6); transition: filter .3s ease, transform .3s ease; }
+    .logo-wall a:hover img, .logo-wall img:hover { filter: grayscale(0%) opacity(1); transform: translateY(-2px); }
+
     /* Über mich Foto */
     .about-photo { width: 100%; max-width: 380px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); }
 
@@ -166,15 +172,28 @@
   <section class="section" id="buehnen">
     <div class="container">
       <div class="section__header fade-in">
-        <span class="eyebrow">Bühnen</span>
-        <h2 class="section__headline">Wo ich gespielt habe</h2>
+        <span class="eyebrow">Bühnen &amp; Referenzen</span>
+        <h2 class="section__headline">Veranstalter, die mit mir gearbeitet haben</h2>
       </div>
-      <div class="stage-list fade-in">
-        <span class="stage-chip">csrTAG</span>
-        <span class="stage-chip">PowerPlay Day (CH)</span>
-        <span class="stage-chip">SVS Wien</span>
-        <span class="stage-chip">Sport- und Bewegungskongress</span>
-        <span class="stage-chip">Bälle bis 1.500 Gäste</span>
+      <!-- BÜHNEN: Logo verlinken = <a href="URL" target="_blank" rel="noopener">…</a>; ohne Link = <span class="logo-item">…</span> -->
+      <div class="logo-wall fade-in">
+        <a href="https://www.austrian-standards.at" target="_blank" rel="noopener" title="Austrian Standards"><img src="img/logos/austrianstandards.png" alt="Austrian Standards" loading="lazy"></a>
+        <a href="https://www.respact.at" target="_blank" rel="noopener" title="respACT"><img src="img/logos/respact.png" alt="respACT" loading="lazy"></a>
+        <a href="https://www.svs.at" target="_blank" rel="noopener" title="SVS"><img src="img/logos/svs.png" alt="SVS" loading="lazy"></a>
+        <a href="https://www.fitsportaustria.at/main.asp?VID=1&kat1=94&kat2=666" target="_blank" rel="noopener" title="Fit Sport Austria"><img src="img/logos/fitsportaustria.png" alt="Fit Sport Austria" loading="lazy"></a>
+        <a href="https://www.sportunion.at" target="_blank" rel="noopener" title="SPORTUNION"><img src="img/logos/sportunion.png" alt="SPORTUNION" loading="lazy"></a>
+        <a href="https://www.askoe.at" target="_blank" rel="noopener" title="ASKÖ"><img src="img/logos/askoe.png" alt="ASKÖ" loading="lazy"></a>
+        <a href="https://www.asvoe.at" target="_blank" rel="noopener" title="ASVÖ"><img src="img/logos/asvoe.png" alt="ASVÖ" loading="lazy"></a>
+        <a href="https://www.fit2work.at" target="_blank" rel="noopener" title="fit2work"><img src="img/logos/fit2work.png" alt="fit2work" loading="lazy"></a>
+        <a href="https://www.hilton.com" target="_blank" rel="noopener" title="Hilton"><img src="img/logos/hilton.png" alt="Hilton" loading="lazy"></a>
+        <a href="https://firmensport.at/" target="_blank" rel="noopener" title="Firmensport Austria"><img src="img/logos/firmensportaustria.png" alt="Firmensport Austria" loading="lazy"></a>
+        <a href="https://www.ball-des-sports.at/" target="_blank" rel="noopener" title="Ball des Sports"><img src="img/logos/balldessports.png" alt="Ball des Sports" loading="lazy"></a>
+        <a href="https://www.easystaff.at/" target="_blank" rel="noopener" title="easystaff"><img src="img/logos/easystaff.png" alt="easystaff" loading="lazy"></a>
+        <a href="https://jciuk.ch/" target="_blank" rel="noopener" title="JCI Untersee-Kreuzlingen"><img src="img/logos/jci.png" alt="JCI Untersee-Kreuzlingen" loading="lazy"></a>
+        <a href="https://mindstyle.world" target="_blank" rel="noopener" title="MINDSTYLE.WORLD"><img src="img/logos/mindstyleworld.png" alt="MINDSTYLE.WORLD" loading="lazy"></a>
+        <a href="https://shop.roadtoglory.de/" target="_blank" rel="noopener" title="RTG"><img src="img/logos/rtg.png" alt="RTG" loading="lazy"></a>
+        <a href="https://www.tanzenteilen.at/" target="_blank" rel="noopener" title="TSTVÖ"><img src="img/logos/tstvoe.png" alt="TSTVÖ" loading="lazy"></a>
+        <a href="https://urbandanceverband.at/" target="_blank" rel="noopener" title="UDVÖ"><img src="img/logos/udvoe.png" alt="UDVÖ" loading="lazy"></a>
       </div>
     </div>
   </section>
@@ -217,9 +236,9 @@
             <img class="about-photo" src="img/photos/portrait-3.jpg" alt="Nikolaus Kleemann">
           </div>
           <div class="text-block">
-            <p>Über 15 Jahre war ich Turniertänzer in Latein und Standard, bis 2020 auf Weltklasse-Niveau. Auf dem Parkett habe ich gelernt, wie Musik, Rhythmus und Körper einen ganzen Raum tragen – und wie aus Anspannung Leichtigkeit wird.</p>
-            <p>Genau diese Erfahrung bringe ich heute auf die Bühne: Ich bewege Menschen – im Kopf und im Körper.</p>
+            <p>Über 15 Jahre Turniertänzer in Latein und Standard, bis 2020 auf Weltklasse-Niveau – heute bringe ich diese Erfahrung auf die Bühne und bewege Menschen im Kopf und im Körper.</p>
           </div>
+          <a href="pages/ueber-mich.html" class="btn btn--text" style="margin-top: var(--space-sm);">Mehr über mich</a>
         </div>
 
         <div class="fade-in">
