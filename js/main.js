@@ -65,12 +65,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- Contact form handling (Web3Forms) ---
   const form = document.getElementById('contactForm');
+  const isEN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+  const T = isEN
+    ? { sending: 'Sending...', sent: 'Sent!', error: 'Error – please try again' }
+    : { sending: 'Wird gesendet...', sent: 'Gesendet!', error: 'Fehler – bitte erneut versuchen' };
   if (form) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = form.querySelector('button[type="submit"]');
       const originalText = btn.textContent;
-      btn.textContent = 'Wird gesendet...';
+      btn.textContent = T.sending;
       btn.disabled = true;
 
       try {
@@ -81,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         if (response.ok) {
-          btn.textContent = 'Gesendet!';
+          btn.textContent = T.sent;
           btn.style.background = '#28a745';
           btn.style.borderColor = '#28a745';
           form.reset();
@@ -95,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
           throw new Error('Fehler beim Senden');
         }
       } catch (err) {
-        btn.textContent = 'Fehler – bitte erneut versuchen';
+        btn.textContent = T.error;
         btn.style.background = '#dc3545';
         setTimeout(() => {
           btn.textContent = originalText;
