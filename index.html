@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nikolaus Kleemann | Keynote Speaker – Veränderung ist Bewegung</title>
-  <meta name="description" content="Ich bringe Kongresse in Bewegung. Die interaktive Keynote „Veränderung ist Bewegung" macht den Slot nach der Mittagspause zum Highlight des Tages.">
+  <title>Nikolaus Kleemann – The Movement Architect | Keynote Speaker</title>
+  <meta name="description" content="Nikolaus Kleemann, The Movement Architect: Keynotes und Experiences für Führung und Veränderung. From Motion to Momentum – von Erkenntnis zu bewusst ausgerichtetem Handeln.">
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,6 +50,32 @@
     /* Über mich Foto */
     .about-photo { width: 100%; max-width: 380px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); }
 
+    /* Hero – zweiter Claim */
+    .hero--stage .hero__claim { color: rgba(255,255,255,0.85); font-size: var(--fs-body-lg); font-weight: 600; margin-bottom: var(--space-sm); }
+    .hero--stage .btn-group { align-items: center; }
+    .hero--stage .btn--text { color: #fff; margin-left: var(--space-sm); }
+    .hero--stage .btn--text:hover { color: var(--color-accent); }
+
+    /* Statement-Zitat */
+    .statement { font-size: clamp(1.25rem, 2.6vw, 1.6rem); font-weight: 700; line-height: 1.35; color: var(--color-primary); border-left: 4px solid var(--color-accent); padding-left: var(--space-md); margin-top: var(--space-lg); max-width: var(--max-width-text); }
+    .section--dark .statement { color: #fff; }
+
+    /* Signature Keynotes */
+    .keynote-card { display: flex; flex-direction: column; }
+    .keynote-card__no { font-size: 2.4rem; font-weight: 800; color: var(--color-accent); line-height: 1; margin-bottom: var(--space-sm); }
+    .keynote-card .card__title { margin-bottom: 4px; }
+    .keynote-card__sub { font-weight: 600; color: var(--color-gray-700); margin-bottom: var(--space-sm); }
+    .keynote-card__for { margin-top: auto; padding-top: var(--space-sm); border-top: 1px solid var(--color-gray-200); font-size: var(--fs-small); color: var(--color-gray-500); }
+    .keynote-card__for strong { color: var(--color-primary); }
+    .center-actions { display: flex; justify-content: center; }
+
+    /* Stimmen – ProvenExpert */
+    .reviews-link { text-align: center; margin-top: var(--space-xl); }
+    .reviews-link p { color: rgba(255,255,255,0.7); margin-bottom: var(--space-sm); }
+
+    /* Formate – Zusatzzeile */
+    .formats-note { text-align: center; margin-top: var(--space-lg); color: var(--color-gray-700); }
+
     /* Formular zweispaltig */
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
     @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
@@ -61,7 +87,7 @@
     <div class="header-inner">
       <a href="index.html" class="site-logo">Nikolaus Kleemann<span>.</span></a>
       <nav class="main-nav" id="mainNav">
-        <a href="#keynote">Keynote</a>
+        <a href="#keynote">Keynotes</a>
         <a href="#stimmen">Stimmen</a>
         <a href="pages/podcast.html">Podcast</a>
         <a href="pages/ueber-mich.html">Über mich</a>
@@ -79,44 +105,69 @@
     <div class="hero__scrim"></div>
     <div class="container">
       <div class="hero__content fade-in">
-        <span class="hero__eyebrow">Keynote Speaker</span>
-        <h1 class="hero__headline">Ich bringe Kongresse in Bewegung.</h1>
-        <p class="hero__subline">Ich mache den Slot nach der Mittagspause zum Highlight des Tages – mit der interaktiven Keynote „Veränderung ist Bewegung".</p>
-        <a href="#anfrage" class="btn btn--primary">Termin für 2027 anfragen</a>
+        <span class="hero__eyebrow">The Movement Architect</span>
+        <h1 class="hero__headline">From Motion to Momentum.</h1>
+        <p class="hero__claim">Von Bewegung zu Wirksamkeit.</p>
+        <p class="hero__subline">Ich bewege Menschen, Führungskräfte und Organisationen von Erkenntnis zu bewusst ausgerichtetem Handeln.</p>
+        <div class="btn-group">
+          <a href="#keynote" class="btn btn--primary">Keynotes entdecken</a>
+          <a href="#anfrage" class="btn btn--outline">Termin anfragen</a>
+          <a href="https://www.youtube.com/watch?v=BUx7SuTPYFE" target="_blank" rel="noopener" class="btn btn--text">Speaker-Reel ansehen</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 2 · DAS PROBLEM -->
+  <!-- 2 · DIE UMSETZUNGSLÜCKE -->
   <section class="section">
     <div class="container container--narrow">
       <div class="fade-in">
-        <span class="eyebrow">Das Problem</span>
-        <h2 class="section__headline">Der schwierigste Slot im Programm.</h2>
+        <span class="eyebrow">The Momentum Gap</span>
+        <h2 class="section__headline">Nicht jede Bewegung ist Fortschritt.</h2>
         <div class="text-block">
-          <p>Nach Mittagessen, Breakouts und komplexen Panels sitzt ein müdes Publikum vor Ihrer nächsten Session. Gute Inhalte kommen so nicht mehr an.</p>
+          <p>Teams sind ständig beschäftigt und wiederholen trotzdem dieselben Muster. Gute Strategien scheitern selten am Wissen, sondern am Abstand zwischen Erkenntnis und Handlung. Genau dort setzt meine Arbeit an.</p>
         </div>
+        <p class="statement">&bdquo;Die Welt braucht nicht noch mehr inspirierte Menschen, die stehen bleiben.&ldquo;</p>
       </div>
     </div>
   </section>
 
-  <!-- 3 · DIE KEYNOTE -->
+  <!-- 3 · SIGNATURE KEYNOTES -->
   <section class="section section--light" id="keynote">
     <div class="container">
-      <div class="two-col">
-        <div class="fade-in">
-          <span class="eyebrow">Die Keynote</span>
-          <h2 class="section__headline">„Veränderung ist Bewegung"</h2>
-          <div class="text-block">
-            <p>30–45 Minuten mit Musik, Humor und Bewegung. Ihr Publikum erlebt am eigenen Körper, dass Veränderung bei ihm selbst beginnt – und geht frisch und offen in die nächsten Sessions.</p>
-          </div>
-          <div class="btn-group" style="margin-top: var(--space-md);">
-            <a href="#anfrage" class="btn btn--primary">Termin anfragen</a>
-          </div>
+      <div class="section__header fade-in">
+        <span class="eyebrow">Signature Keynotes</span>
+        <h2 class="section__headline">Drei Keynotes. Eine Philosophie.</h2>
+        <p class="section__subline">45–60 Minuten · Impuls, Reflexion und Aktivierung. Kürzere Fassungen auf Anfrage. Auf Deutsch und Englisch.</p>
+      </div>
+      <div class="card-grid">
+        <div class="card keynote-card fade-in">
+          <span class="keynote-card__no">01</span>
+          <span class="card__label">Flagship Keynote</span>
+          <h3 class="card__title">The Power of One Move</h3>
+          <p class="keynote-card__sub">Die Kraft eines entscheidenden Schritts</p>
+          <p class="card__text">Warum wir trotz Erkenntnis in vertrauten Mustern bleiben und wie ein bewusst gewählter Schritt eine neue Richtung eröffnet. Ihr Publikum definiert einen konkreten nächsten Schritt.</p>
+          <p class="keynote-card__for"><strong>Für</strong> Konferenzen, ambitionierte Professionals und persönliche Entwicklung</p>
         </div>
-        <div class="fade-in" style="display: flex; align-items: center; justify-content: center;">
-          <img src="img/photos/speaker-3.jpg" alt="Nikolaus Kleemann als Keynote Speaker vor vollem Publikum" style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-lg);">
+        <div class="card keynote-card fade-in">
+          <span class="keynote-card__no">02</span>
+          <span class="card__label">Leadership Keynote</span>
+          <h3 class="card__title">The Art of Moving People</h3>
+          <p class="keynote-card__sub">Die Kunst, Menschen zu bewegen</p>
+          <p class="card__text">Führung beginnt bei der Fähigkeit, sich selbst zu führen. Ein Impuls über Präsenz, Verbindung und Führung jenseits von Kontrolle. Ihre Führungskräfte reflektieren ihr eigenes Führungsverhalten.</p>
+          <p class="keynote-card__for"><strong>Für</strong> Unternehmer, Führungskräfte und Leadership-Veranstaltungen</p>
         </div>
+        <div class="card keynote-card fade-in">
+          <span class="keynote-card__no">03</span>
+          <span class="card__label">Corporate Keynote</span>
+          <h3 class="card__title">The Choreography of Change</h3>
+          <p class="keynote-card__sub">Die Choreografie der Veränderung</p>
+          <p class="card__text">Wie individuelle Entscheidungen auf eine gemeinsame Richtung ausgerichtet werden und Menschen Veränderung aktiv mitgestalten. Jede und jeder formuliert einen Beitrag zur gemeinsamen Ausrichtung.</p>
+          <p class="keynote-card__for"><strong>Für</strong> Unternehmen, Kulturentwicklung und Change Management</p>
+        </div>
+      </div>
+      <div class="btn-group center-actions fade-in">
+        <a href="#anfrage" class="btn btn--primary">Keynote anfragen</a>
       </div>
     </div>
   </section>
@@ -126,7 +177,7 @@
     <div class="container">
       <div class="highlight-banner fade-in">
         <span class="eyebrow">Stimmen</span>
-        <p class="highlight-banner__big">„Das <span>Highlight des Tages</span>."</p>
+        <p class="highlight-banner__big">Was Veranstalter <span>erleben</span>.</p>
       </div>
       <!-- STIMMEN: neue Empfehlung? Eine <div class="quote-card">…</div> kopieren und Text/Name/Rolle ersetzen. -->
       <div class="quote-grid fade-in">
@@ -134,7 +185,7 @@
           <p class="quote-card__text">&bdquo;Er hat den ganzen Saal gerockt – mit viel guter Musik und Bewegung auf allen körperlichen und mentalen Ebenen. Absolute Empfehlung und einer der Highlights des Tages. Wir sind wieder alle frisch und bewegt zu unseren Sessions gegangen.&ldquo;</p>
           <div style="margin-top: auto;">
             <p class="quote-card__author">Dr. Alexandra Singer</p>
-            <p class="quote-card__role">csrTAG · repACT</p>
+            <p class="quote-card__role">csrTAG · respACT</p>
           </div>
         </div>
         <div class="quote-card">
@@ -165,6 +216,10 @@
           </div>
         </div>
       </div>
+      <div class="reviews-link fade-in">
+        <p>Alle Bewertungen, unabhängig gesammelt:</p>
+        <a href="https://www.provenexpert.com/nikolaus-kleemann-movement-architect/" target="_blank" rel="noopener" class="btn btn--outline">Bewertungen auf ProvenExpert</a>
+      </div>
     </div>
   </section>
 
@@ -188,6 +243,7 @@
         <a href="https://www.hilton.com" target="_blank" rel="noopener" title="Hilton"><img src="img/logos/hilton.png" alt="Hilton" loading="lazy"></a>
         <a href="https://firmensport.at/" target="_blank" rel="noopener" title="Firmensport Austria"><img src="img/logos/firmensportaustria.png" alt="Firmensport Austria" loading="lazy"></a>
         <a href="https://www.ball-des-sports.at/" target="_blank" rel="noopener" title="Ball des Sports"><img src="img/logos/balldessports.png" alt="Ball des Sports" loading="lazy"></a>
+        <a href="https://ayw.at/" target="_blank" rel="noopener" title="Austria's Young and Wild"><img src="img/logos/ayw.png" alt="Austria's Young and Wild" loading="lazy"></a>
         <a href="https://www.easystaff.at/" target="_blank" rel="noopener" title="easystaff"><img src="img/logos/easystaff.png" alt="easystaff" loading="lazy"></a>
         <a href="https://jciuk.ch/" target="_blank" rel="noopener" title="JCI Untersee-Kreuzlingen"><img src="img/logos/jci.png" alt="JCI Untersee-Kreuzlingen" loading="lazy"></a>
         <a href="https://mindstyle.world" target="_blank" rel="noopener" title="MINDSTYLE.WORLD"><img src="img/logos/mindstyleworld.png" alt="MINDSTYLE.WORLD" loading="lazy"></a>
@@ -203,25 +259,27 @@
     <div class="container">
       <div class="section__header fade-in">
         <span class="eyebrow">Formate</span>
-        <h2 class="section__headline">Drei Wege, Ihr Publikum zu bewegen</h2>
+        <h2 class="section__headline">Vom Impuls zur Umsetzung.</h2>
+        <p class="section__subline">Jedes Format wird auf Zielsetzung, Publikum und Kontext abgestimmt.</p>
       </div>
       <div class="card-grid">
         <div class="card fade-in">
-          <span class="card__label">Keynote</span>
-          <h3 class="card__title">30–45 Minuten</h3>
-          <p class="card__text">Die interaktive Keynote „Veränderung ist Bewegung" – mit Musik, Humor und Bewegung. Der Höhepunkt Ihres Programms.</p>
+          <span class="card__label">Signature Keynote</span>
+          <h3 class="card__title">45–60 Minuten</h3>
+          <p class="card__text">Eine der drei Keynotes: Inspiration, Selbstreflexion und die Aktivierung einer konkreten Handlung. Kürzere Fassungen auf Anfrage.</p>
         </div>
         <div class="card fade-in">
-          <span class="card__label">Energie-Impuls</span>
-          <h3 class="card__title">10–15 Minuten</h3>
-          <p class="card__text">Der kompakte Bewegungs-Impuls, der ein müdes Publikum in Minuten zurück in den Raum holt.</p>
+          <span class="card__label">The One Move</span>
+          <h3 class="card__title">20–30 Minuten</h3>
+          <p class="card__text">Der kompakte interaktive Impuls: innehalten, Richtung wählen und eine konkrete Handlung für die nächsten 24 Stunden festhalten.</p>
         </div>
         <div class="card fade-in">
-          <span class="card__label">Moderation</span>
-          <h3 class="card__title">Durch den Tag</h3>
-          <p class="card__text">Moderation, die verbindet, Energie hält und Ihre Gäste von der ersten bis zur letzten Minute mitnimmt.</p>
+          <span class="card__label">Embodied Leadership</span>
+          <h3 class="card__title">60–90 Minuten</h3>
+          <p class="card__text">Präsenz und Selbstführung durch zugängliche Bewegungsübungen, Reflexion und Transfer in konkrete Führungssituationen.</p>
         </div>
       </div>
+      <p class="formats-note fade-in">Außerdem auf Anfrage: <strong>The MOVE Lab</strong> (2–4 Stunden), <strong>Momentum 90</strong> (begleitete Umsetzung über 90 Tage) und <strong>Moderation</strong>.</p>
     </div>
   </section>
 
@@ -236,14 +294,14 @@
             <img class="about-photo" src="img/photos/portrait-3.jpg" alt="Nikolaus Kleemann">
           </div>
           <div class="text-block">
-            <p>Über 15 Jahre Turniertänzer in Latein und Standard, bis 2020 auf Weltklasse-Niveau – heute bringe ich diese Erfahrung auf die Bühne und bewege Menschen im Kopf und im Körper.</p>
+            <p>Zwölf Jahre als Profitänzer und über 25 Jahre Bühnen- und Performance-Erfahrung haben mich gelehrt, im entscheidenden Moment präsent zu sein und Leistung abzurufen. Heute übersetze ich die Prinzipien von Tanz und Performance mit der MOVE-Methode in erlebbare Impulse für Führung und Veränderung.</p>
           </div>
           <a href="pages/ueber-mich.html" class="btn btn--text" style="margin-top: var(--space-sm);">Mehr über mich</a>
         </div>
 
         <div class="fade-in">
           <h3 style="margin-bottom: var(--space-md);">Termin anfragen</h3>
-          <p style="color: var(--color-gray-700); margin-bottom: var(--space-lg);">Erzählen Sie mir kurz von Ihrer Veranstaltung – ich melde mich innerhalb von 24h.</p>
+          <p style="color: var(--color-gray-700); margin-bottom: var(--space-lg);">Erzählen Sie mir von Ihrer Veranstaltung und Ihrem Ziel – ich melde mich innerhalb von 24 Stunden.</p>
           <form class="form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
             <input type="hidden" name="access_key" value="79c16aba-a1d9-48fd-9abf-5769bbb40047">
             <input type="hidden" name="subject" value="Neue Anfrage über nikolauskleemann.com">
@@ -272,6 +330,18 @@
               </div>
             </div>
             <div class="form__group">
+              <label class="form__label" for="interesse">Interesse an</label>
+              <select class="form__select" id="interesse" name="interesse">
+                <option value="" disabled selected>Bitte wählen</option>
+                <option value="The Power of One Move">The Power of One Move</option>
+                <option value="The Art of Moving People">The Art of Moving People</option>
+                <option value="The Choreography of Change">The Choreography of Change</option>
+                <option value="The One Move (20–30 Min.)">The One Move (20–30 Min.)</option>
+                <option value="Embodied Leadership">Embodied Leadership</option>
+                <option value="Noch offen">Noch offen</option>
+              </select>
+            </div>
+            <div class="form__group">
               <label class="form__label" for="publikum">Publikumsgröße</label>
               <select class="form__select" id="publikum" name="publikum">
                 <option value="" disabled selected>Bitte wählen</option>
@@ -284,7 +354,7 @@
             </div>
             <div class="form__group">
               <label class="form__label" for="message">Nachricht</label>
-              <textarea class="form__textarea" id="message" name="message" placeholder="Worum geht es? Welcher Slot im Programm?"></textarea>
+              <textarea class="form__textarea" id="message" name="message" placeholder="Worum geht es? Was soll Ihr Publikum danach anders tun?"></textarea>
             </div>
             <button type="submit" class="btn btn--primary">Anfrage senden</button>
           </form>
@@ -298,7 +368,7 @@
       <div class="footer-inner">
         <div>
           <div class="footer__brand">Nikolaus Kleemann</div>
-          <p class="footer__tagline">Veränderung ist Bewegung.</p>
+          <p class="footer__tagline">The Movement Architect · From Motion to Momentum.</p>
         </div>
         <div class="footer__links">
           <a href="pages/podcast.html">Podcast</a>
@@ -320,5 +390,31 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <!-- ProvenExpert ProSeal Widget -->
+  <noscript>
+  <a href="https://www.provenexpert.com/nikolaus-kleemann-movement-architect/?utm_source=seals&utm_campaign=proseal&utm_medium=profile&utm_content=f2c84d6b-6d9b-487f-a806-2314628479fa" target="_blank" title="Customer reviews & experiences for Nikolaus Kleemann - Movement Architect" class="pe-pro-seal-more-infos" >More info</a>
+  </noscript>
+  <script nowprocket id="proSeal">
+        window.loadProSeal = function(){
+            window.provenExpert.proSeal({
+              widgetId: "f2c84d6b-6d9b-487f-a806-2314628479fa",
+              language:"de-DE",
+              usePageLanguage: false,
+              bannerColor: "#fc6203",
+              textColor: "#FFFFFF",
+              showReviews: true,
+              hideDate: true,
+              hideName: false,
+              hideOnMobile: false,
+              bottom: "30px",
+              stickyToSide: "right",
+              googleStars: true,
+              zIndex: "9999",
+              displayReviewerLastName: false,
+            })
+        };
+  </script>
+  <script nowprocket src="https://s.provenexpert.net/seals/proseal-v2.js"  onload='loadProSeal()'></script>
+  <!-- ProvenExpert ProSeal Widget -->
 </body>
 </html>
