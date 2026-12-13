@@ -162,6 +162,12 @@
     .direct-contact a { color: var(--color-accent); font-weight: 600; white-space: nowrap; }
     .footer__contact { margin-top: var(--space-xs); font-size: var(--fs-small); }
     .footer__contact a { color: inherit; }
+    .form__more { margin: var(--space-sm) 0 var(--space-md); border-top: 1px solid var(--color-gray-200); padding-top: var(--space-sm); }
+    .form__more summary { cursor: pointer; font-weight: 600; color: var(--color-primary); padding: 6px 0; list-style: none; }
+    .form__more summary::-webkit-details-marker { display: none; }
+    .form__more summary::before { content: "+"; display: inline-block; width: 1.2em; color: var(--color-accent); font-weight: 800; }
+    .form__more[open] summary::before { content: "\2013"; }
+    .form__more-body { padding-top: var(--space-sm); }
   </style>
 <style>#hs_show_banner_button{background:none;border:0;padding:0;margin:0;font-family:inherit;font-size:var(--fs-small);color:rgba(255,255,255,0.6);cursor:pointer;}#hs_show_banner_button:hover{color:#fff;}#hs-eu-cookie-confirmation #hs-eu-decline-button{background:#ff5a00!important;color:#fff!important;border:1px solid #ff5a00!important;}</style>
 </head>
@@ -441,16 +447,6 @@
             </div>
             <div class="form-row">
               <div class="form__group">
-                <label class="form__label" for="telefon">Telefon <span class="form__optional">(optional)</span></label>
-                <input class="form__input" type="tel" id="telefon" name="telefon" placeholder="Für einen schnellen Rückruf">
-              </div>
-              <div class="form__group">
-                <label class="form__label" for="veranstaltung">Veranstaltung</label>
-                <input class="form__input" type="text" id="veranstaltung" name="veranstaltung" placeholder="Name / Art der Veranstaltung">
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form__group">
                 <label class="form__label" for="datum">Datum</label>
                 <input class="form__input" type="date" id="datum" name="datum">
                 <label class="form__check"><input type="checkbox" name="datum_flexibel" value="ja"> Datum flexibel / noch offen</label>
@@ -461,59 +457,76 @@
               </div>
             </div>
             <div class="form__group">
-              <label class="form__label" for="interesse">Interesse an</label>
-              <select class="form__select" id="interesse" name="interesse">
-                <option value="" disabled selected>Bitte wählen</option>
-                <option value="The Power of One Move">The Power of One Move</option>
-                <option value="The Art of Moving People">The Art of Moving People</option>
-                <option value="The Choreography of Change">The Choreography of Change</option>
-                <option value="The One Move (20–30 Min.)">The One Move (20–30 Min.)</option>
-                <option value="Leadership-Workshop">Leadership-Workshop (60–90 Min.)</option>
-                <option value="Noch offen">Noch offen</option>
-              </select>
-            </div>
-            <div class="form__group">
-              <label class="form__label" for="publikum">Publikumsgröße</label>
-              <select class="form__select" id="publikum" name="publikum">
-                <option value="" disabled selected>Bitte wählen</option>
-                <option value="bis 100">bis 100</option>
-                <option value="100–300">100–300</option>
-                <option value="300–800">300–800</option>
-                <option value="800–1.500">800–1.500</option>
-                <option value="über 1.500">über 1.500</option>
-              </select>
-            </div>
-            <div class="form-row">
-              <div class="form__group">
-                <label class="form__label" for="budget">Budgetrahmen <span class="form__optional">(optional)</span></label>
-                <select class="form__select" id="budget" name="budget">
-                  <option value="" selected>Bitte wählen</option>
-                  <option value="bis 2.000 €">bis 2.000 €</option>
-                  <option value="2.000–3.500 €">2.000–3.500 €</option>
-                  <option value="3.500–5.000 €">3.500–5.000 €</option>
-                  <option value="über 5.000 €">über 5.000 €</option>
-                  <option value="noch offen">noch offen</option>
-                </select>
-              </div>
-              <div class="form__group">
-                <label class="form__label" for="quelle">Wie haben Sie von mir erfahren? <span class="form__optional">(optional)</span></label>
-                <select class="form__select" id="quelle" name="quelle">
-                  <option value="" selected>Bitte wählen</option>
-                  <option value="Empfehlung">Empfehlung</option>
-                  <option value="Live erlebt">Auf einer Veranstaltung erlebt</option>
-                  <option value="LinkedIn">LinkedIn</option>
-                  <option value="Instagram / Facebook">Instagram / Facebook</option>
-                  <option value="Podcast">Podcast</option>
-                  <option value="Google / Suche">Google / Suche</option>
-                  <option value="Eventagentur">Über eine Eventagentur</option>
-                  <option value="Sonstiges">Sonstiges</option>
-                </select>
-              </div>
-            </div>
-            <div class="form__group">
               <label class="form__label" for="message">Nachricht</label>
               <textarea class="form__textarea" id="message" name="message" placeholder="Worum geht es? Was soll Ihr Publikum danach anders tun?"></textarea>
             </div>
+            <details class="form__more">
+              <summary>Weitere Details (optional)</summary>
+              <div class="form__more-body">
+                <div class="form-row">
+                  <div class="form__group">
+                    <label class="form__label" for="telefon">Telefon</label>
+                    <input class="form__input" type="tel" id="telefon" name="telefon" placeholder="Für einen schnellen Rückruf">
+                  </div>
+                  <div class="form__group">
+                    <label class="form__label" for="veranstaltung">Veranstaltung</label>
+                    <input class="form__input" type="text" id="veranstaltung" name="veranstaltung" placeholder="Name / Art der Veranstaltung">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form__group">
+                    <label class="form__label" for="interesse">Interesse an</label>
+                    <select class="form__select" id="interesse" name="interesse">
+                    <option value="" disabled selected>Bitte wählen</option>
+                    <option value="The Power of One Move">The Power of One Move</option>
+                    <option value="The Art of Moving People">The Art of Moving People</option>
+                    <option value="The Choreography of Change">The Choreography of Change</option>
+                    <option value="The One Move (20–30 Min.)">The One Move (20–30 Min.)</option>
+                    <option value="Leadership-Workshop">Leadership-Workshop (60–90 Min.)</option>
+                    <option value="Noch offen">Noch offen</option>
+                    </select>
+                  </div>
+                  <div class="form__group">
+                    <label class="form__label" for="publikum">Publikumsgröße</label>
+                    <select class="form__select" id="publikum" name="publikum">
+                    <option value="" disabled selected>Bitte wählen</option>
+                    <option value="bis 100">bis 100</option>
+                    <option value="100–300">100–300</option>
+                    <option value="300–800">300–800</option>
+                    <option value="800–1.500">800–1.500</option>
+                    <option value="über 1.500">über 1.500</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form__group">
+                    <label class="form__label" for="budget">Budgetrahmen</label>
+                    <select class="form__select" id="budget" name="budget">
+                    <option value="" selected>Bitte wählen</option>
+                    <option value="bis 2.000 €">bis 2.000 €</option>
+                    <option value="2.000–3.500 €">2.000–3.500 €</option>
+                    <option value="3.500–5.000 €">3.500–5.000 €</option>
+                    <option value="über 5.000 €">über 5.000 €</option>
+                    <option value="noch offen">noch offen</option>
+                    </select>
+                  </div>
+                  <div class="form__group">
+                    <label class="form__label" for="quelle">Wie haben Sie von mir erfahren?</label>
+                    <select class="form__select" id="quelle" name="quelle">
+                    <option value="" selected>Bitte wählen</option>
+                    <option value="Empfehlung">Empfehlung</option>
+                    <option value="Live erlebt">Auf einer Veranstaltung erlebt</option>
+                    <option value="LinkedIn">LinkedIn</option>
+                    <option value="Instagram / Facebook">Instagram / Facebook</option>
+                    <option value="Podcast">Podcast</option>
+                    <option value="Google / Suche">Google / Suche</option>
+                    <option value="Eventagentur">Über eine Eventagentur</option>
+                    <option value="Sonstiges">Sonstiges</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </details>
             <button type="submit" class="btn btn--primary">Anfrage senden</button>
             <p class="form__privacy">Ihre Angaben verwende ich nur zur Bearbeitung Ihrer Anfrage. Mehr in der <a href="pages/datenschutz.html">Datenschutzerklärung</a>.</p>
           </form>
