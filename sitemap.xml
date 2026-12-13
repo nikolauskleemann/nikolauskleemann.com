@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.nikolauskleemann.com/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.nikolauskleemann.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nikolauskleemann.com/en/"/>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://www.nikolauskleemann.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.nikolauskleemann.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nikolauskleemann.com/en/"/>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url><loc>https://www.nikolauskleemann.com/pages/keynote-speaker-oesterreich.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://www.nikolauskleemann.com/pages/ueber-mich.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://www.nikolauskleemann.com/pages/podcast.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://www.nikolauskleemann.com/pages/impressum.html</loc></url>
+  <url><loc>https://www.nikolauskleemann.com/pages/datenschutz.html</loc></url>
+  <url><loc>https://www.nikolauskleemann.com/pages/agb.html</loc></url>
+</urlset>

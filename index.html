@@ -168,6 +168,17 @@
     .form__more summary::before { content: "+"; display: inline-block; width: 1.2em; color: var(--color-accent); font-weight: 800; }
     .form__more[open] summary::before { content: "\2013"; }
     .form__more-body { padding-top: var(--space-sm); }
+    /* Zielgruppen-Kacheln */
+    .audience { padding: var(--space-2xl) 0 0; }
+    .audience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-lg); }
+    .audience-card { display: flex; flex-direction: column; background: var(--color-white); border: 1px solid var(--color-gray-200); border-top: 4px solid var(--color-accent); border-radius: var(--radius-md); padding: var(--space-lg); text-decoration: none; color: inherit; transition: transform .3s ease, box-shadow .3s ease; }
+    .audience-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md, 0 8px 24px rgba(26,35,50,0.12)); }
+    .audience-card h3 { margin-bottom: var(--space-xs); color: var(--color-primary); }
+    .audience-card p { color: var(--color-gray-700); margin-bottom: var(--space-md); }
+    .audience-card__link { margin-top: auto; font-weight: 700; color: var(--color-accent); }
+    .podcast-note { margin-top: var(--space-md); padding: var(--space-md); border-left: 4px solid var(--color-accent); background: var(--color-gray-100, #f4f6f8); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+    .podcast-note p { margin: 0; color: var(--color-gray-700); }
+    .podcast-note a { color: var(--color-accent); font-weight: 600; }
   </style>
 <style>#hs_show_banner_button{background:none;border:0;padding:0;margin:0;font-family:inherit;font-size:var(--fs-small);color:rgba(255,255,255,0.6);cursor:pointer;}#hs_show_banner_button:hover{color:#fff;}#hs-eu-cookie-confirmation #hs-eu-decline-button{background:#ff5a00!important;color:#fff!important;border:1px solid #ff5a00!important;}</style>
 </head>
@@ -220,6 +231,29 @@
       </ul>
     </div>
   </div>
+
+  <!-- 1c · ZIELGRUPPEN -->
+  <section class="audience">
+    <div class="container">
+      <div class="audience-grid">
+        <a href="#keynote" class="audience-card fade-in">
+          <h3>Für Kongresse &amp; Konferenzen</h3>
+          <p>Ein Opener oder Programmhöhepunkt, bei dem Ihr Publikum aufsteht, mitmacht und mit einem konkreten nächsten Schritt in die Sessions geht.</p>
+          <span class="audience-card__link">The Power of One Move &rarr;</span>
+        </a>
+        <a href="#keynote" class="audience-card fade-in">
+          <h3>Für Unternehmen &amp; Kick-offs</h3>
+          <p>Für Kick-offs, Change-Programme und Führungskräftetagungen: Veränderung, die nicht nur angekündigt, sondern gemeinsam getragen wird.</p>
+          <span class="audience-card__link">The Choreography of Change &rarr;</span>
+        </a>
+        <a href="#anfrage" class="audience-card fade-in">
+          <h3>Für Eventagenturen</h3>
+          <p>Ich arbeite mit Ihrem Briefing, stimme mich mit Moderation und Technik ab und liefere Bio, Fotos und Technik-Infos für Ihr Kundenangebot.</p>
+          <span class="audience-card__link">Verfügbarkeit anfragen &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
 
   <!-- 2 · DIE UMSETZUNGSLÜCKE -->
   <section class="section">
@@ -421,6 +455,9 @@
           <div class="text-block">
             <p>Zwölf Jahre als Profitänzer und über 25 Jahre Bühnen- und Performance-Erfahrung haben mich gelehrt, im entscheidenden Moment präsent zu sein und Leistung abzurufen. Heute übersetze ich die Prinzipien von Tanz und Performance mit der MOVE-Methode in erlebbare Impulse für Führung und Veränderung.</p>
           </div>
+          <div class="podcast-note">
+            <p>Außerdem bin ich Gastgeber von <strong>Beyond Busy</strong>, meinem Podcast über Führung in anspruchsvollen Situationen. <a href="pages/podcast.html">Reinhören &rarr;</a></p>
+          </div>
           <a href="pages/ueber-mich.html" class="btn btn--text" style="margin-top: var(--space-sm);">Mehr über mich</a>
         </div>
 
@@ -548,6 +585,7 @@
           <p class="footer__contact"><a href="#" class="js-mail" data-u="office" data-d="nikolauskleemann.com">office [at] nikolauskleemann.com</a> · <a href="#" class="js-wa" data-n="4824343655194" data-pre="WhatsApp ">WhatsApp</a></p>
         </div>
         <div class="footer__links">
+          <a href="pages/keynote-speaker-oesterreich.html">Keynote Speaker Österreich</a>
           <a href="pages/podcast.html">Podcast</a>
           <a href="pages/ueber-mich.html">Über mich</a>
           <a href="pages/impressum.html">Impressum</a>
