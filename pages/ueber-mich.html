@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Über mich | Nikolaus Kleemann – The Movement Architect</title>
   <meta name="description" content="Nikolaus Kleemann ist The Movement Architect – Speaker und ehemaliger Profitänzer an der Schnittstelle von Bewegung, Selbstführung und menschlicher Veränderung.">
+  <link rel="canonical" href="https://www.nikolauskleemann.com/pages/ueber-mich.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_AT">
+  <meta property="og:site_name" content="Nikolaus Kleemann">
+  <meta property="og:title" content="Über mich | Nikolaus Kleemann – The Movement Architect">
+  <meta property="og:description" content="Nikolaus Kleemann ist The Movement Architect – Speaker und ehemaliger Profitänzer an der Schnittstelle von Bewegung, Selbstführung und menschlicher Veränderung.">
+  <meta property="og:url" content="https://www.nikolauskleemann.com/pages/ueber-mich.html">
+  <meta property="og:image" content="https://www.nikolauskleemann.com/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +32,13 @@
     .statement { font-size: clamp(1.25rem, 2.6vw, 1.6rem); font-weight: 700; line-height: 1.35; color: var(--color-primary); border-left: 4px solid var(--color-accent); padding-left: var(--space-md); margin-top: var(--space-lg); }
     .statement--center { border-left: 0; padding-left: 0; text-align: center; margin-left: auto; margin-right: auto; max-width: 720px; }
     .eyebrow { color: var(--color-accent); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: var(--fs-small); margin-bottom: var(--space-sm); display: block; }
+    section[id] { scroll-margin-top: 90px; }
+    .logo-wall { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-lg) var(--space-2xl); }
+    .logo-wall a { display: inline-flex; align-items: center; }
+    .logo-wall img { max-height: 54px; width: auto; filter: grayscale(100%) opacity(0.6); transition: filter .3s ease, transform .3s ease; }
+    .logo-wall a:hover img { filter: grayscale(0%) opacity(1); transform: translateY(-2px); }
   </style>
+<style>#hs_show_banner_button{background:none;border:0;padding:0;margin:0;font-family:inherit;font-size:var(--fs-small);color:rgba(255,255,255,0.6);cursor:pointer;}#hs_show_banner_button:hover{color:#fff;}</style>
 </head>
 <body>
   <header class="site-header" id="header">
@@ -145,6 +162,27 @@
     </div>
   </section>
 
+  <!-- SPORT & TANZ (Logos von der Startseite hierher verlegt) -->
+  <section class="section" id="sport-tanz" style="padding-top: 0;">
+    <div class="container">
+      <div class="section__header fade-in">
+        <h2 class="section__headline">Wurzeln in Sport und Tanz</h2>
+        <p class="section__subline">Verbände und Veranstalter aus Sport und Tanz, mit denen ich gearbeitet habe.</p>
+      </div>
+      <div class="logo-wall fade-in">
+        <a href="https://www.fitsportaustria.at/main.asp?VID=1&kat1=94&kat2=666" target="_blank" rel="noopener" title="Fit Sport Austria"><img src="../img/logos/fitsportaustria.png" alt="Fit Sport Austria" loading="lazy"></a>
+        <a href="https://www.sportunion.at" target="_blank" rel="noopener" title="SPORTUNION"><img src="../img/logos/sportunion.png" alt="SPORTUNION" loading="lazy"></a>
+        <a href="https://www.askoe.at" target="_blank" rel="noopener" title="ASKÖ"><img src="../img/logos/askoe.png" alt="ASKÖ" loading="lazy"></a>
+        <a href="https://www.asvoe.at" target="_blank" rel="noopener" title="ASVÖ"><img src="../img/logos/asvoe.png" alt="ASVÖ" loading="lazy"></a>
+        <a href="https://firmensport.at/" target="_blank" rel="noopener" title="Firmensport Austria"><img src="../img/logos/firmensportaustria.png" alt="Firmensport Austria" loading="lazy"></a>
+        <a href="https://www.ball-des-sports.at/" target="_blank" rel="noopener" title="Ball des Sports"><img src="../img/logos/balldessports.png" alt="Ball des Sports" loading="lazy"></a>
+        <a href="https://shop.roadtoglory.de/" target="_blank" rel="noopener" title="RTG"><img src="../img/logos/rtg.png" alt="RTG" loading="lazy"></a>
+        <a href="https://www.tanzenteilen.at/" target="_blank" rel="noopener" title="TSTVÖ"><img src="../img/logos/tstvoe.png" alt="TSTVÖ" loading="lazy"></a>
+        <a href="https://urbandanceverband.at/" target="_blank" rel="noopener" title="UDVÖ"><img src="../img/logos/udvoe.png" alt="UDVÖ" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+
   <!-- KEYNOTES AUF EINEN BLICK -->
   <section class="section section--light">
     <div class="container">
@@ -201,7 +239,8 @@
     <div class="container">
       <div class="footer-inner">
         <div><div class="footer__brand">Nikolaus Kleemann</div><p class="footer__tagline">The Movement Architect · From Motion to Momentum.</p></div>
-        <div class="footer__links"><a href="podcast.html">Podcast</a><a href="ueber-mich.html">Über mich</a><a href="impressum.html">Impressum</a><a href="agb.html">AGB</a><a href="datenschutz.html">Datenschutz</a></div>
+        <div class="footer__links"><a href="podcast.html">Podcast</a><a href="ueber-mich.html">Über mich</a><a href="impressum.html">Impressum</a><a href="agb.html">AGB</a><a href="datenschutz.html">Datenschutz</a>  <button type="button" id="hs_show_banner_button" onClick="(function(){var _hsp = window._hsp = window._hsp || []; _hsp.push(['showBanner']);})()">Cookie-Einstellungen</button>
+        </div>
       </div>
       <div class="footer__bottom">
         <span>&copy; 2026 Nikolaus Kleemann. Alle Rechte vorbehalten.</span>
@@ -229,7 +268,7 @@
               showReviews: true,
               hideDate: true,
               hideName: false,
-              hideOnMobile: false,
+              hideOnMobile: true,
               bottom: "30px",
               stickyToSide: "right",
               googleStars: true,
@@ -240,5 +279,8 @@
   </script>
   <script nowprocket src="https://s.provenexpert.net/seals/proseal-v2.js"  onload='loadProSeal()'></script>
   <!-- ProvenExpert ProSeal Widget -->
+  <!-- Start of HubSpot Embed Code -->
+  <script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/149985389.js"></script>
+  <!-- End of HubSpot Embed Code -->
 </body>
 </html>

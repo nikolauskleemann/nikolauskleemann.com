@@ -4,7 +4,38 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nikolaus Kleemann – The Movement Architect | Keynote Speaker</title>
-  <meta name="description" content="Nikolaus Kleemann, The Movement Architect: Keynotes und Experiences für Führung und Veränderung. From Motion to Momentum – von Erkenntnis zu bewusst ausgerichtetem Handeln.">
+  <meta name="description" content="Nikolaus Kleemann, The Movement Architect: Keynote Speaker für Veränderung und Führung. Interaktive Keynotes für Kongresse, Firmenevents und Leadership-Formate in Österreich, Deutschland und der Schweiz.">
+  <link rel="canonical" href="https://www.nikolauskleemann.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_AT">
+  <meta property="og:site_name" content="Nikolaus Kleemann">
+  <meta property="og:title" content="Nikolaus Kleemann – The Movement Architect | Keynote Speaker">
+  <meta property="og:description" content="Ich spreche nicht nur über Veränderung. Ich bringe Ihr Publikum in Bewegung. Interaktive Keynotes für Kongresse, Firmenevents und Leadership-Formate.">
+  <meta property="og:url" content="https://www.nikolauskleemann.com/">
+  <meta property="og:image" content="https://www.nikolauskleemann.com/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Nikolaus Kleemann",
+    "alternateName": "The Movement Architect",
+    "jobTitle": "Keynote Speaker",
+    "description": "Keynote Speaker für Veränderung und Führung. Ehemaliger Profitänzer, Entwickler der MOVE-Methode.",
+    "url": "https://www.nikolauskleemann.com/",
+    "image": "https://www.nikolauskleemann.com/img/photos/portrait-3.jpg",
+    "knowsLanguage": ["de", "en"],
+    "address": { "@type": "PostalAddress", "addressLocality": "Wien", "addressCountry": "AT" },
+    "sameAs": [
+      "https://www.provenexpert.com/nikolaus-kleemann-movement-architect/",
+      "https://open.spotify.com/show/2nxd81wS1pFxsLzvrIv1yI",
+      "https://podcasts.apple.com/at/podcast/beyond-busy/id1655949628",
+      "https://www.youtube.com/@beyondbusy.podcast"
+    ]
+  }
+  </script>
   <link rel="alternate" hreflang="de" href="https://www.nikolauskleemann.com/">
   <link rel="alternate" hreflang="en" href="https://www.nikolauskleemann.com/en/">
   <link rel="alternate" hreflang="x-default" href="https://www.nikolauskleemann.com/">
@@ -82,7 +113,56 @@
     /* Formular zweispaltig */
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
     @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+
+    /* Beweisleiste */
+    .proof-bar { background: var(--color-primary); color: #fff; padding: var(--space-md) 0; }
+    .proof-bar__list { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs) var(--space-xl); list-style: none; margin: 0; padding: 0; font-weight: 600; font-size: var(--fs-small); text-align: center; }
+    .proof-bar__list a { color: #fff; text-decoration: none; }
+    .proof-bar__list a:hover { color: var(--color-accent); }
+    .proof-bar__star { color: var(--color-accent); }
+
+    /* Speaker-Reel (lädt YouTube erst nach Klick) */
+    .reel { position: relative; max-width: 900px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-lg); background: #1a2332; }
+    .reel iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .reel__poster { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; cursor: pointer; background: url('img/photos/keynote-stage.jpg') center/cover no-repeat; }
+    .reel__poster::before { content: ""; position: absolute; inset: 0; background: rgba(26,35,50,0.45); transition: background .3s ease; }
+    .reel__poster:hover::before { background: rgba(26,35,50,0.25); }
+    .reel__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84px; height: 84px; border-radius: 50%; background: var(--color-accent); display: flex; align-items: center; justify-content: center; }
+    .reel__play::after { content: ""; margin-left: 6px; border-style: solid; border-width: 14px 0 14px 24px; border-color: transparent transparent transparent #fff; }
+    .reel__label { position: absolute; left: 0; right: 0; bottom: var(--space-md); text-align: center; color: #fff; font-weight: 700; }
+    .reel-note { text-align: center; font-size: var(--fs-small); color: var(--color-gray-500); margin-top: var(--space-sm); max-width: 640px; margin-left: auto; margin-right: auto; }
+    .reel-note a { color: inherit; }
+
+    /* Stimmen – Kernaussagen */
+    .quote-card__text strong { color: var(--color-accent); font-weight: 700; }
+
+    /* Formate – Zusätze */
+    .extras-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-lg); margin-top: var(--space-xl); }
+    .extra-card { border: 1px dashed var(--color-gray-300, #cfd5de); border-radius: var(--radius-md); padding: var(--space-lg); background: var(--color-white); }
+    .extra-card__label { display: block; font-size: var(--fs-small); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent); margin-bottom: var(--space-xs); }
+    .extra-card h3 { margin-bottom: var(--space-xs); }
+    .extra-card p { color: var(--color-gray-700); margin: 0; }
+
+    /* Bühnen – Zusatzzeilen */
+    .logo-more { text-align: center; margin-top: var(--space-lg); color: var(--color-gray-500); font-size: var(--fs-small); }
+    .logo-more a { color: var(--color-accent); font-weight: 600; }
+
+    /* Formular – Ergänzungen */
+    .form__optional { font-weight: 400; color: var(--color-gray-500); }
+    .form__check { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: var(--fs-small); color: var(--color-gray-700); }
+    .form__check input { width: auto; margin: 0; }
+    .form__privacy { font-size: var(--fs-small); color: var(--color-gray-500); margin-top: var(--space-sm); }
+    .form__privacy a { color: var(--color-accent); }
+    .form-success { display: none; background: #eef7f0; border-left: 4px solid #28a745; border-radius: var(--radius-md); padding: var(--space-md) var(--space-lg); color: var(--color-primary); }
+    .form-success.is-visible { display: block; }
+    .form-success strong { display: block; font-size: var(--fs-body-lg); margin-bottom: 4px; }
+    .direct-contact { margin-top: var(--space-lg); padding: var(--space-md) var(--space-lg); background: var(--color-gray-100, #f4f6f8); border-radius: var(--radius-md); }
+    .direct-contact strong { display: block; color: var(--color-primary); margin-bottom: 4px; }
+    .direct-contact a { color: var(--color-accent); font-weight: 600; white-space: nowrap; }
+    .footer__contact { margin-top: var(--space-xs); font-size: var(--fs-small); }
+    .footer__contact a { color: inherit; }
   </style>
+<style>#hs_show_banner_button{background:none;border:0;padding:0;margin:0;font-family:inherit;font-size:var(--fs-small);color:rgba(255,255,255,0.6);cursor:pointer;}#hs_show_banner_button:hover{color:#fff;}</style>
 </head>
 <body>
 
@@ -109,18 +189,30 @@
     <div class="hero__scrim"></div>
     <div class="container">
       <div class="hero__content fade-in">
-        <span class="hero__eyebrow">The Movement Architect</span>
-        <h1 class="hero__headline">From Motion to Momentum.</h1>
-        <p class="hero__claim">Von Bewegung zu Wirksamkeit.</p>
-        <p class="hero__subline">Ich bewege Menschen, Führungskräfte und Organisationen von Erkenntnis zu bewusst ausgerichtetem Handeln.</p>
+        <span class="hero__eyebrow">Keynote Speaker für Veränderung &amp; Führung · The Movement Architect</span>
+        <h1 class="hero__headline">Ich spreche nicht nur über Veränderung. Ich bringe Ihr Publikum in Bewegung.</h1>
+        <p class="hero__subline">Interaktive Keynotes, in denen Ihr Publikum Veränderung körperlich erlebt und mit einem konkreten nächsten Schritt nach Hause geht. Für Kongresse, Firmenevents und Leadership-Formate in Österreich, Deutschland und der Schweiz.</p>
+        <p class="hero__claim">From Motion to Momentum. Von Bewegung zu Wirksamkeit.</p>
         <div class="btn-group">
-          <a href="#keynote" class="btn btn--primary">Keynotes entdecken</a>
-          <a href="#anfrage" class="btn btn--outline">Termin anfragen</a>
-          <a href="https://www.youtube.com/watch?v=BUx7SuTPYFE" target="_blank" rel="noopener" class="btn btn--text">Speaker-Reel ansehen</a>
+          <a href="#anfrage" class="btn btn--primary">Verfügbarkeit anfragen</a>
+          <a href="#reel" class="btn btn--outline">Speaker-Reel ansehen</a>
+          <a href="#keynote" class="btn btn--text">Keynotes entdecken</a>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- 1b · BEWEISLEISTE -->
+  <div class="proof-bar">
+    <div class="container">
+      <ul class="proof-bar__list">
+        <li><a href="https://www.provenexpert.com/nikolaus-kleemann-movement-architect/" target="_blank" rel="noopener"><span class="proof-bar__star">&#9733;</span> 5,0 aus 19 Bewertungen auf ProvenExpert</a></li>
+        <li>Bühnen in Österreich, Deutschland und der Schweiz</li>
+        <li>Vor bis zu 1.500 Teilnehmenden</li>
+        <li>Keynotes auf Deutsch und Englisch</li>
+      </ul>
+    </div>
+  </div>
 
   <!-- 2 · DIE UMSETZUNGSLÜCKE -->
   <section class="section">
@@ -136,8 +228,25 @@
     </div>
   </section>
 
+  <!-- 2b · SPEAKER-REEL -->
+  <section class="section section--light" id="reel">
+    <div class="container">
+      <div class="section__header fade-in">
+        <span class="eyebrow">Speaker-Reel</span>
+        <h2 class="section__headline">So fühlt sich das im Saal an.</h2>
+      </div>
+      <div class="reel fade-in" data-video="BUx7SuTPYFE">
+        <button type="button" class="reel__poster" aria-label="Speaker-Reel abspielen">
+          <span class="reel__play"></span>
+          <span class="reel__label">Speaker-Reel abspielen</span>
+        </button>
+      </div>
+      <p class="reel-note">Mit dem Klick laden Sie das Video von YouTube (Google). Dabei werden Daten an Google übermittelt. Mehr in der <a href="pages/datenschutz.html">Datenschutzerklärung</a>.</p>
+    </div>
+  </section>
+
   <!-- 3 · SIGNATURE KEYNOTES -->
-  <section class="section section--light" id="keynote">
+  <section class="section" id="keynote">
     <div class="container">
       <div class="section__header fade-in">
         <span class="eyebrow">Signature Keynotes</span>
@@ -186,34 +295,35 @@
       <!-- STIMMEN: neue Empfehlung? Eine <div class="quote-card">…</div> kopieren und Text/Name/Rolle ersetzen. -->
       <div class="quote-grid fade-in">
         <div class="quote-card">
-          <p class="quote-card__text">&bdquo;Er hat den ganzen Saal gerockt – mit viel guter Musik und Bewegung auf allen körperlichen und mentalen Ebenen. Absolute Empfehlung und einer der Highlights des Tages. Wir sind wieder alle frisch und bewegt zu unseren Sessions gegangen.&ldquo;</p>
-          <div style="margin-top: auto;">
-            <p class="quote-card__author">Dr. Alexandra Singer</p>
-            <p class="quote-card__role">csrTAG · respACT</p>
-          </div>
-        </div>
-        <div class="quote-card">
-          <p class="quote-card__text">&bdquo;Mit viel Charme, Witz und einer mitreissenden Art hat er ein wichtiges Thema praxisnah vermittelt und das Publikum von der ersten bis zur letzten Minute abgeholt. Seine Keynote war eines der Highlights des Tages.&ldquo;</p>
+          <p class="quote-card__text">&bdquo;Mit viel Charme, Witz und einer mitreissenden Art hat er ein wichtiges Thema praxisnah vermittelt und das Publikum von der ersten bis zur letzten Minute abgeholt. <strong>Seine Keynote war eines der Highlights des Tages.</strong>&ldquo;</p>
           <div style="margin-top: auto;">
             <p class="quote-card__author">Karin Hadorn</p>
             <p class="quote-card__role">PowerPlay Day 2026, Weinfelden (CH)</p>
           </div>
         </div>
         <div class="quote-card">
-          <p class="quote-card__text">&bdquo;Die Stimmung in der Halle war fantastisch und die Präsenz von Nik Kleemann auf der Bühne beeindruckend. Über 400 Teilnehmer:innen hat er nicht nur Energie, sondern auch ein positives, offenes Mindset mitgegeben.&ldquo;</p>
+          <p class="quote-card__text">&bdquo;Die Stimmung in der Halle war fantastisch und die Präsenz von Nik Kleemann auf der Bühne beeindruckend. <strong>Über 400 Teilnehmer:innen</strong> hat er nicht nur Energie, sondern auch ein positives, offenes Mindset mitgegeben.&ldquo;</p>
           <div style="margin-top: auto;">
             <p class="quote-card__author">Marianne Sorge-Grace</p>
             <p class="quote-card__role">Geschäftsführung Mentoring Austria · csrTAG 2023</p>
           </div>
         </div>
         <div class="quote-card">
-          <p class="quote-card__text">&bdquo;Großartige Arbeit AUF und HINTER der Bühne, echt großes Kino! Er hat unsere Gäste mental und körperlich bewegt und unsere Talkgäste professionell im Interview geführt.&ldquo;</p>
+          <p class="quote-card__text">&bdquo;Er hat den ganzen Saal gerockt – mit viel guter Musik und Bewegung auf allen körperlichen und mentalen Ebenen. <strong>Absolute Empfehlung und einer der Highlights des Tages.</strong> Wir sind wieder alle frisch und bewegt zu unseren Sessions gegangen.&ldquo;</p>
           <div style="margin-top: auto;">
-            <p class="quote-card__author">Philipp Nägele</p>
+            <p class="quote-card__author">Dr. Alexandra Singer</p>
+            <p class="quote-card__role">csrTAG · respACT</p>
           </div>
         </div>
         <div class="quote-card">
-          <p class="quote-card__text">&bdquo;Hoch energetisierend, unterhaltsam und inhaltliche Tiefe in einem.&ldquo;</p>
+          <p class="quote-card__text">&bdquo;<strong>Großartige Arbeit AUF und HINTER der Bühne, echt großes Kino!</strong> Er hat unsere Gäste mental und körperlich bewegt und unsere Talkgäste professionell im Interview geführt.&ldquo;</p>
+          <div style="margin-top: auto;">
+            <p class="quote-card__author">Philipp Nägele</p>
+            <p class="quote-card__role">Gründer, Mindstyle Festival</p>
+          </div>
+        </div>
+        <div class="quote-card">
+          <p class="quote-card__text">&bdquo;<strong>Hoch energetisierend, unterhaltsam und inhaltliche Tiefe in einem.</strong>&ldquo;</p>
           <div style="margin-top: auto;">
             <p class="quote-card__author">Anna Horvath</p>
             <p class="quote-card__role">CEO, Austria&rsquo;s Young and Wild Event FlexCo</p>
@@ -233,28 +343,21 @@
       <div class="section__header fade-in">
         <span class="eyebrow">Bühnen &amp; Referenzen</span>
         <h2 class="section__headline">Veranstalter, die mit mir gearbeitet haben</h2>
+        <p class="section__subline">Keynotes und Workshops für Kongresse, Unternehmen und Verbände, auf Wunsch mit Moderation.</p>
       </div>
       <!-- BÜHNEN: Logo verlinken = <a href="URL" target="_blank" rel="noopener">…</a>; ohne Link = <span class="logo-item">…</span> -->
       <div class="logo-wall fade-in">
         <a href="https://www.austrian-standards.at" target="_blank" rel="noopener" title="Austrian Standards"><img src="img/logos/austrianstandards.png" alt="Austrian Standards" loading="lazy"></a>
         <a href="https://www.respact.at" target="_blank" rel="noopener" title="respACT"><img src="img/logos/respact.png" alt="respACT" loading="lazy"></a>
         <a href="https://www.svs.at" target="_blank" rel="noopener" title="SVS"><img src="img/logos/svs.png" alt="SVS" loading="lazy"></a>
-        <a href="https://www.fitsportaustria.at/main.asp?VID=1&kat1=94&kat2=666" target="_blank" rel="noopener" title="Fit Sport Austria"><img src="img/logos/fitsportaustria.png" alt="Fit Sport Austria" loading="lazy"></a>
-        <a href="https://www.sportunion.at" target="_blank" rel="noopener" title="SPORTUNION"><img src="img/logos/sportunion.png" alt="SPORTUNION" loading="lazy"></a>
-        <a href="https://www.askoe.at" target="_blank" rel="noopener" title="ASKÖ"><img src="img/logos/askoe.png" alt="ASKÖ" loading="lazy"></a>
-        <a href="https://www.asvoe.at" target="_blank" rel="noopener" title="ASVÖ"><img src="img/logos/asvoe.png" alt="ASVÖ" loading="lazy"></a>
-        <a href="https://www.fit2work.at" target="_blank" rel="noopener" title="fit2work"><img src="img/logos/fit2work.png" alt="fit2work" loading="lazy"></a>
         <a href="https://www.hilton.com" target="_blank" rel="noopener" title="Hilton"><img src="img/logos/hilton.png" alt="Hilton" loading="lazy"></a>
-        <a href="https://firmensport.at/" target="_blank" rel="noopener" title="Firmensport Austria"><img src="img/logos/firmensportaustria.png" alt="Firmensport Austria" loading="lazy"></a>
-        <a href="https://www.ball-des-sports.at/" target="_blank" rel="noopener" title="Ball des Sports"><img src="img/logos/balldessports.png" alt="Ball des Sports" loading="lazy"></a>
-        <a href="https://ayw.at/" target="_blank" rel="noopener" title="Austria's Young and Wild"><img src="img/logos/ayw.png" alt="Austria's Young and Wild" loading="lazy"></a>
-        <a href="https://www.easystaff.at/" target="_blank" rel="noopener" title="easystaff"><img src="img/logos/easystaff.png" alt="easystaff" loading="lazy"></a>
+        <a href="https://www.fit2work.at" target="_blank" rel="noopener" title="fit2work"><img src="img/logos/fit2work.png" alt="fit2work" loading="lazy"></a>
         <a href="https://jciuk.ch/" target="_blank" rel="noopener" title="JCI Untersee-Kreuzlingen"><img src="img/logos/jci.png" alt="JCI Untersee-Kreuzlingen" loading="lazy"></a>
         <a href="https://mindstyle.world" target="_blank" rel="noopener" title="MINDSTYLE.WORLD"><img src="img/logos/mindstyleworld.png" alt="MINDSTYLE.WORLD" loading="lazy"></a>
-        <a href="https://shop.roadtoglory.de/" target="_blank" rel="noopener" title="RTG"><img src="img/logos/rtg.png" alt="RTG" loading="lazy"></a>
-        <a href="https://www.tanzenteilen.at/" target="_blank" rel="noopener" title="TSTVÖ"><img src="img/logos/tstvoe.png" alt="TSTVÖ" loading="lazy"></a>
-        <a href="https://urbandanceverband.at/" target="_blank" rel="noopener" title="UDVÖ"><img src="img/logos/udvoe.png" alt="UDVÖ" loading="lazy"></a>
+        <a href="https://ayw.at/" target="_blank" rel="noopener" title="Austria's Young and Wild"><img src="img/logos/ayw.png" alt="Austria's Young and Wild" loading="lazy"></a>
+        <a href="https://www.easystaff.at/" target="_blank" rel="noopener" title="easystaff"><img src="img/logos/easystaff.png" alt="easystaff" loading="lazy"></a>
       </div>
+      <p class="logo-more fade-in">Dazu Bühnen in Sport und Tanz: <a href="pages/ueber-mich.html#sport-tanz">mehr auf &bdquo;Über mich&ldquo;</a></p>
     </div>
   </section>
 
@@ -283,7 +386,18 @@
           <p class="card__text">Präsenz und Selbstführung durch zugängliche Bewegungsübungen, Reflexion und Transfer in konkrete Führungssituationen.</p>
         </div>
       </div>
-      <p class="formats-note fade-in">Außerdem auf Anfrage: <strong>The MOVE Lab</strong> (2–4 Stunden), eine <strong>90-Tage-Umsetzungsbegleitung</strong> und <strong>Moderation</strong>.</p>
+      <div class="extras-grid">
+        <div class="extra-card fade-in">
+          <span class="extra-card__label">Zusätzlich buchbar</span>
+          <h3>Moderation</h3>
+          <p>Ich führe durch Ihr Programm, interviewe Ihre Talkgäste und halte die Energie im Saal vom ersten bis zum letzten Programmpunkt. Gerne in Kombination mit einer Keynote.</p>
+        </div>
+        <div class="extra-card fade-in">
+          <span class="extra-card__label">Über den Tag hinaus</span>
+          <h3>Wirkung, die bleibt</h3>
+          <p>Damit aus dem Impuls Umsetzung wird: The MOVE Lab (2–4 Stunden) zur Vertiefung und eine Begleitung über 90 Tage. Details auf Anfrage.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -304,11 +418,16 @@
         </div>
 
         <div class="fade-in">
-          <h3 style="margin-bottom: var(--space-md);">Termin anfragen</h3>
+          <h3 style="margin-bottom: var(--space-md);">Verfügbarkeit anfragen</h3>
           <p style="color: var(--color-gray-700); margin-bottom: var(--space-lg);">Erzählen Sie mir von Ihrer Veranstaltung und Ihrem Ziel – ich melde mich innerhalb von 24 Stunden.</p>
+          <div class="form-success" id="formSuccess" role="status" aria-live="polite" tabindex="-1">
+            <strong>Danke für Ihre Anfrage!</strong>
+            Ich melde mich innerhalb von 24 Stunden persönlich bei Ihnen. Wenn es eilt: <a href="#" class="js-wa" data-n="4824343655194" data-pre="WhatsApp ">WhatsApp</a>.
+          </div>
           <form class="form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
             <input type="hidden" name="access_key" value="79c16aba-a1d9-48fd-9abf-5769bbb40047">
             <input type="hidden" name="subject" value="Neue Anfrage über nikolauskleemann.com">
+            <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off">
             <div class="form-row">
               <div class="form__group">
                 <label class="form__label" for="name">Name</label>
@@ -319,14 +438,21 @@
                 <input class="form__input" type="email" id="email" name="email" required placeholder="ihre@email.com">
               </div>
             </div>
-            <div class="form__group">
-              <label class="form__label" for="veranstaltung">Veranstaltung</label>
-              <input class="form__input" type="text" id="veranstaltung" name="veranstaltung" placeholder="Name / Art der Veranstaltung">
+            <div class="form-row">
+              <div class="form__group">
+                <label class="form__label" for="telefon">Telefon <span class="form__optional">(optional)</span></label>
+                <input class="form__input" type="tel" id="telefon" name="telefon" placeholder="Für einen schnellen Rückruf">
+              </div>
+              <div class="form__group">
+                <label class="form__label" for="veranstaltung">Veranstaltung</label>
+                <input class="form__input" type="text" id="veranstaltung" name="veranstaltung" placeholder="Name / Art der Veranstaltung">
+              </div>
             </div>
             <div class="form-row">
               <div class="form__group">
                 <label class="form__label" for="datum">Datum</label>
                 <input class="form__input" type="date" id="datum" name="datum">
+                <label class="form__check"><input type="checkbox" name="datum_flexibel" value="ja"> Datum flexibel / noch offen</label>
               </div>
               <div class="form__group">
                 <label class="form__label" for="ort">Ort</label>
@@ -356,12 +482,44 @@
                 <option value="über 1.500">über 1.500</option>
               </select>
             </div>
+            <div class="form-row">
+              <div class="form__group">
+                <label class="form__label" for="budget">Budgetrahmen <span class="form__optional">(optional)</span></label>
+                <select class="form__select" id="budget" name="budget">
+                  <option value="" selected>Bitte wählen</option>
+                  <option value="bis 2.000 €">bis 2.000 €</option>
+                  <option value="2.000–3.500 €">2.000–3.500 €</option>
+                  <option value="3.500–5.000 €">3.500–5.000 €</option>
+                  <option value="über 5.000 €">über 5.000 €</option>
+                  <option value="noch offen">noch offen</option>
+                </select>
+              </div>
+              <div class="form__group">
+                <label class="form__label" for="quelle">Wie haben Sie von mir erfahren? <span class="form__optional">(optional)</span></label>
+                <select class="form__select" id="quelle" name="quelle">
+                  <option value="" selected>Bitte wählen</option>
+                  <option value="Empfehlung">Empfehlung</option>
+                  <option value="Live erlebt">Auf einer Veranstaltung erlebt</option>
+                  <option value="LinkedIn">LinkedIn</option>
+                  <option value="Instagram / Facebook">Instagram / Facebook</option>
+                  <option value="Podcast">Podcast</option>
+                  <option value="Google / Suche">Google / Suche</option>
+                  <option value="Eventagentur">Über eine Eventagentur</option>
+                  <option value="Sonstiges">Sonstiges</option>
+                </select>
+              </div>
+            </div>
             <div class="form__group">
               <label class="form__label" for="message">Nachricht</label>
               <textarea class="form__textarea" id="message" name="message" placeholder="Worum geht es? Was soll Ihr Publikum danach anders tun?"></textarea>
             </div>
             <button type="submit" class="btn btn--primary">Anfrage senden</button>
+            <p class="form__privacy">Ihre Angaben verwende ich nur zur Bearbeitung Ihrer Anfrage. Mehr in der <a href="pages/datenschutz.html">Datenschutzerklärung</a>.</p>
           </form>
+          <div class="direct-contact">
+            <strong>Lieber direkt?</strong>
+            Mail an <a href="#" class="js-mail" data-u="office" data-d="nikolauskleemann.com">office [at] nikolauskleemann.com</a> oder WhatsApp an <a href="#" class="js-wa" data-n="4824343655194">WhatsApp</a>. Ich melde mich innerhalb von 24 Stunden.
+          </div>
         </div>
       </div>
     </div>
@@ -373,6 +531,7 @@
         <div>
           <div class="footer__brand">Nikolaus Kleemann</div>
           <p class="footer__tagline">The Movement Architect · From Motion to Momentum.</p>
+          <p class="footer__contact"><a href="#" class="js-mail" data-u="office" data-d="nikolauskleemann.com">office [at] nikolauskleemann.com</a> · <a href="#" class="js-wa" data-n="4824343655194" data-pre="WhatsApp ">WhatsApp</a></p>
         </div>
         <div class="footer__links">
           <a href="pages/podcast.html">Podcast</a>
@@ -380,6 +539,7 @@
           <a href="pages/impressum.html">Impressum</a>
           <a href="pages/agb.html">AGB</a>
           <a href="pages/datenschutz.html">Datenschutz</a>
+          <button type="button" id="hs_show_banner_button" onClick="(function(){var _hsp = window._hsp = window._hsp || []; _hsp.push(['showBanner']);})()">Cookie-Einstellungen</button>
         </div>
       </div>
       <div class="footer__bottom">
@@ -409,7 +569,7 @@
               showReviews: true,
               hideDate: true,
               hideName: false,
-              hideOnMobile: false,
+              hideOnMobile: true,
               bottom: "30px",
               stickyToSide: "right",
               googleStars: true,
@@ -420,5 +580,8 @@
   </script>
   <script nowprocket src="https://s.provenexpert.net/seals/proseal-v2.js"  onload='loadProSeal()'></script>
   <!-- ProvenExpert ProSeal Widget -->
+  <!-- Start of HubSpot Embed Code -->
+  <script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/149985389.js"></script>
+  <!-- End of HubSpot Embed Code -->
 </body>
 </html>

@@ -63,6 +63,35 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // --- Mail/WhatsApp erst im Browser zusammensetzen (Schutz vor Spam-Crawlern) ---
+  document.querySelectorAll('a.js-mail').forEach(a => {
+    const addr = a.dataset.u + '@' + a.dataset.d;
+    a.href = 'mailto:' + addr;
+    a.textContent = addr;
+  });
+  document.querySelectorAll('a.js-wa').forEach(a => {
+    const n = a.dataset.n.split('').reverse().join('');
+    a.href = 'https://wa.me/' + n;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = (a.dataset.pre || '') + '+' + n.slice(0, 2) + ' ' + n.slice(2, 6) + ' ' + n.slice(6);
+  });
+
+  // --- Speaker-Reel: YouTube wird erst nach Klick geladen (Datenschutz) ---
+  document.querySelectorAll('.reel[data-video]').forEach(reel => {
+    const poster = reel.querySelector('.reel__poster');
+    if (!poster) return;
+    poster.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + reel.dataset.video + '?autoplay=1&rel=0';
+      iframe.title = 'Speaker-Reel Nikolaus Kleemann';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      reel.innerHTML = '';
+      reel.appendChild(iframe);
+    });
+  });
+
   // --- Contact form handling (Web3Forms) ---
   const form = document.getElementById('contactForm');
   const isEN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
@@ -85,6 +114,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         if (response.ok) {
+          const success = document.getElementById('formSuccess');
+          if (success) {
+            form.reset();
+            form.style.display = 'none';
+            success.classList.add('is-visible');
+            success.focus();
+            return;
+          }
           btn.textContent = T.sent;
           btn.style.background = '#28a745';
           btn.style.borderColor = '#28a745';

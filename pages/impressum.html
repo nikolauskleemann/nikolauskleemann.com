@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+<style>#hs_show_banner_button{background:none;border:0;padding:0;margin:0;font-family:inherit;font-size:var(--fs-small);color:rgba(255,255,255,0.6);cursor:pointer;}#hs_show_banner_button:hover{color:#fff;}</style>
 </head>
 <body>
 
@@ -42,7 +43,7 @@
 
     <h2>Kontakt</h2>
     <p>
-      E-Mail: <a href="mailto:office@nikolauskleemann.com" style="color: var(--color-accent);">office@nikolauskleemann.com</a><br>
+      E-Mail: <a href="#" class="js-mail" data-u="office" data-d="nikolauskleemann.com" style="color: var(--color-accent);">office [at] nikolauskleemann.com</a><br>
       Web: www.nikolauskleemann.com
     </p>
 
@@ -84,6 +85,7 @@
           <a href="impressum.html">Impressum</a>
           <a href="agb.html">AGB</a>
           <a href="datenschutz.html">Datenschutz</a>
+          <button type="button" id="hs_show_banner_button" onClick="(function(){var _hsp = window._hsp = window._hsp || []; _hsp.push(['showBanner']);})()">Cookie-Einstellungen</button>
         </div>
       </div>
       <div class="footer__bottom">
@@ -98,5 +100,8 @@
   </footer>
 
   <script src="../js/main.js"></script>
+  <!-- Start of HubSpot Embed Code -->
+  <script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/149985389.js"></script>
+  <!-- End of HubSpot Embed Code -->
 </body>
 </html>
