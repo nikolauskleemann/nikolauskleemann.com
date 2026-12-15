@@ -404,3 +404,6 @@
   .two-col, .card-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
 }
 .two-col + .move-grid { margin-top: var(--space-3xl); }
+
+/* ProvenExpert-Siegel erst nach dem Hero (Klasse setzt js/motion.js) */
+.pe-hide-in-hero { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; transition: opacity 0.3s ease, visibility 0s linear 0.3s; }

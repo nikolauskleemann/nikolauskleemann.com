@@ -24,6 +24,26 @@
     });
   }
 
+  // ProvenExpert-Siegel: im Hero steht die Bewertung schon, das schwebende Siegel erscheint erst danach.
+  if (hero && hero.hasAttribute('data-hero') && 'IntersectionObserver' in window) {
+    var heroVisible = true, seal = null;
+    var applySeal = function () { if (seal) seal.classList.toggle('pe-hide-in-hero', heroVisible); };
+    var findSeal = function () {
+      var el = document.querySelector('.pe-scoreText');
+      while (el && el !== document.body) {
+        if (getComputedStyle(el).position === 'fixed') { seal = el; applySeal(); return true; }
+        el = el.parentElement;
+      }
+      return false;
+    };
+    if (!findSeal()) {
+      var mo = new MutationObserver(function () { if (findSeal()) mo.disconnect(); });
+      mo.observe(document.body, { childList: true, subtree: true });
+      setTimeout(function () { mo.disconnect(); }, 20000);
+    }
+    new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; applySeal(); }, { threshold: 0.15 }).observe(hero);
+  }
+
   if (reduce || !window.gsap) return;
   var hasSplit = typeof SplitText !== 'undefined';
   gsap.registerPlugin.apply(gsap, hasSplit ? [ScrollTrigger, SplitText] : [ScrollTrigger]);
