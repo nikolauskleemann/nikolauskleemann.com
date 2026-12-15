@@ -19,47 +19,32 @@
   <link rel="icon" type="image/png" href="../img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
-  <style>
-    .eyebrow { color: var(--color-accent); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: var(--fs-small); margin-bottom: var(--space-sm); display: block; }
-    .pod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--space-lg); }
-    .pod-card { display: flex; flex-direction: column; background: var(--color-white); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-md); text-decoration: none; transition: transform .3s ease, box-shadow .3s ease; }
-    .pod-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-    .pod-card__cover { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: var(--color-gray-200); }
-    .pod-card__body { display: flex; flex-direction: column; gap: 4px; padding: var(--space-md); flex: 1; }
-    .pod-card__title { font-size: var(--fs-body); font-weight: 700; line-height: 1.3; color: var(--color-primary); }
-    .pod-card__show { font-size: var(--fs-small); color: var(--color-gray-500); margin-top: auto; padding-top: var(--space-xs); }
-    .pod-more { margin-top: var(--space-xl); }
-    .pod-more summary { cursor: pointer; font-weight: 600; color: var(--color-primary); text-align: center; list-style: none; padding: var(--space-sm) 0; }
-    .pod-more summary::-webkit-details-marker { display: none; }
-    .pod-more summary::before { content: "+ "; color: var(--color-accent); font-weight: 800; }
-    .pod-more[open] summary::before { content: "\2013 "; }
-    .pod-more .pod-grid { margin-top: var(--space-lg); }
-  </style>
-<style>#hs_show_banner_button{background:none;border:0;padding:0;margin:0;font-family:inherit;font-size:var(--fs-small);color:rgba(255,255,255,0.6);cursor:pointer;}#hs_show_banner_button:hover{color:#fff;}#hs-eu-cookie-confirmation #hs-eu-decline-button{background:#ff5a00!important;color:#fff!important;border:1px solid #ff5a00!important;}</style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/v3.css">
 </head>
 <body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
   <header class="site-header" id="header">
-    <div class="header-inner">
+    <div class="container header-inner">
       <a href="../index.html" class="site-logo">Nikolaus Kleemann<span>.</span></a>
-      <nav class="main-nav" id="mainNav">
-        <a href="../index.html">Home</a>
+      <nav class="main-nav" id="mainNav" aria-label="Hauptmenü">
         <a href="../index.html#keynote">Keynotes</a>
         <a href="../index.html#stimmen">Stimmen</a>
-        <a href="podcast.html" class="active">Podcast</a>
+        <a href="podcast.html" aria-current="page">Podcast</a>
         <a href="ueber-mich.html">Über mich</a>
-        <a href="../index.html#anfrage">Anfragen</a>
         <a href="../en/" class="lang-switch" hreflang="en" lang="en" title="English version">EN</a>
+        <a href="../index.html#anfrage" class="nav-cta">Anfragen</a>
       </nav>
-      <button class="menu-toggle" id="menuToggle" aria-label="Menü"><span></span><span></span><span></span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menü" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
+  <main id="inhalt">
 
   <section class="hero hero--subpage">
     <div class="container">
-      <div class="hero__content fade-in">
-        <span class="eyebrow">Podcast</span>
+      <div class="hero__content">
         <h1 class="hero__headline">Gastgeber von Beyond Busy. Gast in über einem Dutzend Podcasts.</h1>
         <p class="hero__subline">In meinem Podcast &bdquo;Beyond Busy&ldquo; spreche ich über Führung in anspruchsvollen Situationen. Als Gast geht es um Leistung, Energie und bewusste Entscheidungen.</p>
       </div>
@@ -70,8 +55,7 @@
   <section class="section section--dark">
     <div class="container">
       <div class="two-col">
-        <div class="fade-in">
-          <span class="eyebrow">Mein Führungs-Podcast</span>
+        <div >
           <h2 class="section__headline">Beyond Busy</h2>
           <div class="text-block">
             <p>Ein Podcast über Führung in anspruchsvollen Situationen – über Klarheit unter Druck, Präsenz statt Reaktion und darüber, was wirksam macht, wenn es darauf ankommt.</p>
@@ -83,7 +67,7 @@
             <a href="https://www.youtube.com/@beyondbusy.podcast" target="_blank" rel="noopener" class="btn btn--outline">YouTube</a>
           </div>
         </div>
-        <div class="fade-in">
+        <div >
           <div class="podcast-embed">
             <iframe style="border-radius:12px" src="https://open.spotify.com/embed/show/2nxd81wS1pFxsLzvrIv1yI?utm_source=generator&theme=0" width="100%" height="352" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
           </div>
@@ -95,12 +79,11 @@
   <!-- 2 · GASTAUFTRITTE -->
   <section class="section">
     <div class="container">
-      <div class="section__header fade-in">
-        <span class="eyebrow">Gastauftritte</span>
+      <div class="section__header">
         <h2 class="section__headline">Gespräche über Leistung, Energie und Veränderung</h2>
         <p class="section__subline">Eine Auswahl meiner Gastauftritte zu High Performance, Selbstführung und Veränderung.</p>
       </div>
-      <div class="pod-grid fade-in">
+      <div class="pod-grid">
         <a href="https://open.spotify.com/episode/5v4t9nt2pYQOpUZLMUfjtw" target="_blank" rel="noopener" class="pod-card">
           <img class="pod-card__cover" src="https://i.scdn.co/image/ab6772ab000015be65865120e062a520ff8cdfe4" alt="Wunderpille Bewegung" loading="lazy" width="300" height="300">
           <div class="pod-card__body">
@@ -144,7 +127,7 @@
           </div>
         </a>
       </div>
-      <details class="pod-more fade-in">
+      <details class="pod-more">
         <summary>Weitere Gastauftritte (7)</summary>
         <div class="pod-grid">
         <a href="https://open.spotify.com/episode/3Cm7yFRn6H0xBVPpNxVUK2" target="_blank" rel="noopener" class="pod-card">
@@ -202,7 +185,7 @@
   </section>
 
   <section class="cta-section">
-    <div class="container fade-in">
+    <div class="container">
       <h2>Ihr Event als nächste Bühne?</h2>
       <p>Wenn Ihr Publikum nicht nur zuhören, sondern den nächsten Schritt gehen soll, lassen Sie uns sprechen.</p>
       <div class="btn-group" style="justify-content: center;">
@@ -211,24 +194,47 @@
     </div>
   </section>
 
+  </main>
+
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-inner">
-        <div><div class="footer__brand">Nikolaus Kleemann</div><p class="footer__tagline">The Movement Architect · From Motion to Momentum.</p></div>
-        <div class="footer__links"><a href="podcast.html">Podcast</a><a href="ueber-mich.html">Über mich</a><a href="impressum.html">Impressum</a><a href="agb.html">AGB</a><a href="datenschutz.html">Datenschutz</a>  <button type="button" id="hs_show_banner_button" onClick="(function(){var _hsp = window._hsp = window._hsp || []; _hsp.push(['showBanner']);})()">Cookie-Einstellungen</button>
+      <p class="footer__mast">Nikolaus Kleemann<span>.</span></p>
+      <p class="footer__tagline">The Movement Architect. From Motion to Momentum.</p>
+      <div class="footer-grid">
+        <div>
+          <h3>Kontakt</h3>
+          <a href="#" class="js-mail" data-u="office" data-d="nikolauskleemann.com">office [at] nikolauskleemann.com</a>
+          <a href="#" class="js-wa" data-n="4824343655194" data-pre="WhatsApp ">WhatsApp</a>
+        </div>
+        <div>
+          <h3>Seiten</h3>
+          <a href="keynote-speaker-oesterreich.html">Keynote Speaker Österreich</a>
+          <a href="podcast.html">Podcast</a>
+          <a href="ueber-mich.html">Über mich</a>
+        </div>
+        <div>
+          <h3>Rechtliches</h3>
+          <a href="impressum.html">Impressum</a>
+          <a href="agb.html">AGB</a>
+          <a href="datenschutz.html">Datenschutz</a>
+          <button type="button" id="hs_show_banner_button" onClick="(function(){var _hsp = window._hsp = window._hsp || []; _hsp.push(['showBanner']);})()">Cookie-Einstellungen</button>
         </div>
       </div>
-      <div class="footer__bottom">
-        <span>&copy; 2026 Nikolaus Kleemann. Alle Rechte vorbehalten.</span>
-        <div class="footer__social">
-          <a href="https://open.spotify.com/show/2nxd81wS1pFxsLzvrIv1yI" target="_blank" rel="noopener">Spotify</a>
+      <div class="footer-grid footer__bottom">
+        <div>&copy; 2026 Nikolaus Kleemann</div>
+        <div>
+          <a href="https://open.spotify.com/show/2nxd81wS1pFxsLzvrIv1yI" target="_blank" rel="noopener">Beyond Busy auf Spotify</a>
           <a href="https://podcasts.apple.com/at/podcast/beyond-busy/id1655949628" target="_blank" rel="noopener">Apple Podcasts</a>
           <a href="https://www.youtube.com/@beyondbusy.podcast" target="_blank" rel="noopener">YouTube</a>
         </div>
       </div>
     </div>
   </footer>
-  <script src="../js/main.js"></script>
+    <script src="../js/main.js"></script>
+  <script src="../js/vendor/gsap.min.js" defer></script>
+  <script src="../js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../js/vendor/lenis.min.js" defer></script>
+  <script src="../js/motion.js" defer></script>
   <!-- ProvenExpert ProSeal Widget -->
   <noscript>
   <a href="https://www.provenexpert.com/nikolaus-kleemann-movement-architect/?utm_source=seals&utm_campaign=proseal&utm_medium=profile&utm_content=f2c84d6b-6d9b-487f-a806-2314628479fa" target="_blank" title="Customer reviews & experiences for Nikolaus Kleemann - Movement Architect" class="pe-pro-seal-more-infos" >More info</a>

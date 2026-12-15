@@ -7,28 +7,29 @@
   <link rel="icon" type="image/png" href="../img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
-<style>#hs_show_banner_button{background:none;border:0;padding:0;margin:0;font-family:inherit;font-size:var(--fs-small);color:rgba(255,255,255,0.6);cursor:pointer;}#hs_show_banner_button:hover{color:#fff;}#hs-eu-cookie-confirmation #hs-eu-decline-button{background:#ff5a00!important;color:#fff!important;border:1px solid #ff5a00!important;}</style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/v3.css">
 </head>
 <body>
 
-  <header class="site-header" id="header">
-    <div class="header-inner">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header site-header--solid" id="header">
+    <div class="container header-inner">
       <a href="../index.html" class="site-logo">Nikolaus Kleemann<span>.</span></a>
-            <nav class="main-nav" id="mainNav">
-        <a href="../index.html" class="active">Home</a>
-        <a href="../index.html#keynote" class="active">Keynotes</a>
-        <a href="../index.html#stimmen" class="active">Stimmen</a>
+      <nav class="main-nav" id="mainNav" aria-label="Hauptmenü">
+        <a href="../index.html#keynote">Keynotes</a>
+        <a href="../index.html#stimmen">Stimmen</a>
         <a href="podcast.html">Podcast</a>
         <a href="ueber-mich.html">Über mich</a>
-        <a href="../index.html#anfrage" class="active">Anfragen</a>
+        <a href="../en/" class="lang-switch" hreflang="en" lang="en" title="English version">EN</a>
+        <a href="../index.html#anfrage" class="nav-cta">Anfragen</a>
       </nav>
-      <button class="menu-toggle" id="menuToggle" aria-label="Menü">
+      <button class="menu-toggle" id="menuToggle" aria-label="Menü" aria-controls="mainNav">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
+  <main id="inhalt">
 
   <div class="legal-content container">
     <h1>Impressum</h1>
@@ -74,24 +75,36 @@
     </p>
   </div>
 
+  </main>
+
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-inner">
+      <p class="footer__mast">Nikolaus Kleemann<span>.</span></p>
+      <p class="footer__tagline">The Movement Architect. From Motion to Momentum.</p>
+      <div class="footer-grid">
         <div>
-          <div class="footer__brand">Nikolaus Kleemann</div>
-          <p class="footer__tagline">The Movement Architect · From Motion to Momentum.</p>
+          <h3>Kontakt</h3>
+          <a href="#" class="js-mail" data-u="office" data-d="nikolauskleemann.com">office [at] nikolauskleemann.com</a>
+          <a href="#" class="js-wa" data-n="4824343655194" data-pre="WhatsApp ">WhatsApp</a>
         </div>
-        <div class="footer__links">
+        <div>
+          <h3>Seiten</h3>
+          <a href="keynote-speaker-oesterreich.html">Keynote Speaker Österreich</a>
+          <a href="podcast.html">Podcast</a>
+          <a href="ueber-mich.html">Über mich</a>
+        </div>
+        <div>
+          <h3>Rechtliches</h3>
           <a href="impressum.html">Impressum</a>
           <a href="agb.html">AGB</a>
           <a href="datenschutz.html">Datenschutz</a>
           <button type="button" id="hs_show_banner_button" onClick="(function(){var _hsp = window._hsp = window._hsp || []; _hsp.push(['showBanner']);})()">Cookie-Einstellungen</button>
         </div>
       </div>
-      <div class="footer__bottom">
-        <span>&copy; 2026 Nikolaus Kleemann. Alle Rechte vorbehalten.</span>
-        <div class="footer__social">
-          <a href="https://open.spotify.com/show/2nxd81wS1pFxsLzvrIv1yI" target="_blank" rel="noopener">Spotify</a>
+      <div class="footer-grid footer__bottom">
+        <div>&copy; 2026 Nikolaus Kleemann</div>
+        <div>
+          <a href="https://open.spotify.com/show/2nxd81wS1pFxsLzvrIv1yI" target="_blank" rel="noopener">Beyond Busy auf Spotify</a>
           <a href="https://podcasts.apple.com/at/podcast/beyond-busy/id1655949628" target="_blank" rel="noopener">Apple Podcasts</a>
           <a href="https://www.youtube.com/@beyondbusy.podcast" target="_blank" rel="noopener">YouTube</a>
         </div>
@@ -99,7 +112,11 @@
     </div>
   </footer>
 
-  <script src="../js/main.js"></script>
+    <script src="../js/main.js"></script>
+  <script src="../js/vendor/gsap.min.js" defer></script>
+  <script src="../js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../js/vendor/lenis.min.js" defer></script>
+  <script src="../js/motion.js" defer></script>
   <!-- Start of HubSpot Embed Code -->
   <script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/149985389.js"></script>
   <!-- End of HubSpot Embed Code -->

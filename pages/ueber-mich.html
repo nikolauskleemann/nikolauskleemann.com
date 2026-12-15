@@ -19,54 +19,38 @@
   <link rel="icon" type="image/png" href="../img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
-  <style>
-    .move-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-md); margin-top: var(--space-lg); }
-    .move-step { background: var(--color-white); border: 1px solid var(--color-gray-200); border-radius: var(--radius-md); padding: var(--space-lg); }
-    .move-step__letter { font-size: 2.6rem; font-weight: 800; color: var(--color-accent); line-height: 1; }
-    .move-step__de { font-size: var(--fs-small); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-gray-500); margin: 6px 0 var(--space-sm); }
-    .move-step__en { font-weight: 700; color: var(--color-primary); margin-bottom: 4px; }
-    .move-step__text { color: var(--color-gray-700); }
-    .move-flow { text-align: center; margin-top: var(--space-lg); font-weight: 600; color: var(--color-primary); }
-    .statement { font-size: clamp(1.25rem, 2.6vw, 1.6rem); font-weight: 700; line-height: 1.35; color: var(--color-primary); border-left: 4px solid var(--color-accent); padding-left: var(--space-md); margin-top: var(--space-lg); }
-    .statement--center { border-left: 0; padding-left: 0; text-align: center; margin-left: auto; margin-right: auto; max-width: 720px; }
-    .eyebrow { color: var(--color-accent); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: var(--fs-small); margin-bottom: var(--space-sm); display: block; }
-    section[id] { scroll-margin-top: 90px; }
-    .logo-wall { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-lg) var(--space-2xl); }
-    .logo-wall a { display: inline-flex; align-items: center; }
-    .logo-wall img { max-height: 54px; width: auto; filter: grayscale(100%) opacity(0.6); transition: filter .3s ease, transform .3s ease; }
-    .logo-wall a:hover img { filter: grayscale(0%) opacity(1); transform: translateY(-2px); }
-  </style>
-<style>#hs_show_banner_button{background:none;border:0;padding:0;margin:0;font-family:inherit;font-size:var(--fs-small);color:rgba(255,255,255,0.6);cursor:pointer;}#hs_show_banner_button:hover{color:#fff;}#hs-eu-cookie-confirmation #hs-eu-decline-button{background:#ff5a00!important;color:#fff!important;border:1px solid #ff5a00!important;}</style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/v3.css">
 </head>
 <body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
   <header class="site-header" id="header">
-    <div class="header-inner">
+    <div class="container header-inner">
       <a href="../index.html" class="site-logo">Nikolaus Kleemann<span>.</span></a>
-      <nav class="main-nav" id="mainNav">
-        <a href="../index.html">Home</a>
+      <nav class="main-nav" id="mainNav" aria-label="Hauptmenü">
         <a href="../index.html#keynote">Keynotes</a>
         <a href="../index.html#stimmen">Stimmen</a>
         <a href="podcast.html">Podcast</a>
-        <a href="ueber-mich.html" class="active">Über mich</a>
-        <a href="../index.html#anfrage">Anfragen</a>
+        <a href="ueber-mich.html" aria-current="page">Über mich</a>
         <a href="../en/" class="lang-switch" hreflang="en" lang="en" title="English version">EN</a>
+        <a href="../index.html#anfrage" class="nav-cta">Anfragen</a>
       </nav>
-      <button class="menu-toggle" id="menuToggle" aria-label="Menü"><span></span><span></span><span></span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menü" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
+  <main id="inhalt">
 
   <!-- HERO -->
   <section class="hero hero--subpage">
     <div class="container">
       <div class="two-col" style="align-items: center;">
-        <div class="hero__content fade-in">
-          <span class="eyebrow">Über mich</span>
+        <div class="hero__content">
           <h1 class="hero__headline">Ich spreche nicht nur über Veränderung. Ich bringe Menschen in Bewegung.</h1>
           <p class="hero__subline">Nikolaus Kleemann ist The Movement Architect – Speaker und ehemaliger Profitänzer an der Schnittstelle von Bewegung, Selbstführung und menschlicher Veränderung.</p>
         </div>
-        <div class="fade-in" style="display: flex; justify-content: center;">
+        <div  style="display: flex; justify-content: center;">
           <img src="../img/photos/portrait-1.jpg" alt="Nikolaus Kleemann" style="width: 100%; max-width: 420px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg);">
         </div>
       </div>
@@ -76,7 +60,7 @@
   <!-- VOM PARKETT AUF DIE BÜHNE -->
   <section class="section">
     <div class="container container--narrow">
-      <div class="fade-in">
+      <div >
         <h2 class="section__headline">Vom Parkett auf die Bühne.</h2>
         <div class="text-block">
           <p>Menschen auf eine Reise mitzunehmen, bereitet mir seit jeher Freude – schon als Jugendlicher stand ich im Theater auf der Bühne. Heute blicke ich auf über 25 Jahre Tanz-, Bühnen- und Performance-Erfahrung zurück.</p>
@@ -84,7 +68,7 @@
           <p>März 2020. Der Turniertanz hat mich Disziplin gelehrt und eine Choreografie, die auch dann weiterläuft, wenn innen längst nichts mehr stimmt. Dann stoppt der Lockdown alles. Zuerst fühlt sich das wie ein Verlust an. Dann kommt ein Schritt: Ich höre auf, nur zu funktionieren, und bewege mich wieder bewusst. Und ich merke: Die besten Ideen und Lösungen entstehen in Bewegung. Genau diesen Moment mache ich heute für Menschen und Teams erlebbar.</p>
           <p>Meine Erfahrungen aus Tanz, Performance sowie haupt- und ehrenamtlicher Arbeit in Sportverbänden und Unternehmen prägen meinen Ansatz: den Wunsch nach Veränderung in konkretes Handeln zu übersetzen. Auf Bühnen in Deutschland, der Schweiz und Österreich, vor bis zu 1.500 Menschen.</p>
         </div>
-        <p class="statement">&bdquo;Was, wenn Sie außergewöhnlich gut darin geworden sind, ein Leben zu führen, das Sie nie bewusst gewählt haben?&ldquo;</p>
+        <p class="quote-line">&bdquo;Was, wenn Sie außergewöhnlich gut darin geworden sind, ein Leben zu führen, das Sie nie bewusst gewählt haben?&ldquo;</p>
       </div>
     </div>
   </section>
@@ -93,70 +77,66 @@
   <section class="section section--light">
     <div class="container">
       <div class="two-col">
-        <div class="fade-in">
-          <span class="eyebrow">Signature Philosophy</span>
+        <div >
           <h2 class="section__headline">From Motion to Momentum.</h2>
           <div class="text-block">
             <p>Nicht jede Bewegung ist Fortschritt. Fortschritt beginnt dort, wo Bewegung eine Richtung bekommt. Momentum entsteht, wenn aus dieser Ausrichtung gelebtes Handeln wird.</p>
             <p>Die MOVE-Methode bildet dafür den Rahmen: Sie übersetzt die Prinzipien von Tanz und Performance in erlebbare Impulse für Führung und Veränderung.</p>
           </div>
         </div>
-        <div class="fade-in" style="display: flex; align-items: center; justify-content: center;">
+        <div  style="display: flex; align-items: center; justify-content: center;">
           <img src="../img/photos/keynote-stage.jpg" alt="Nikolaus Kleemann auf der Bühne vor vollem Saal" style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-lg);">
         </div>
       </div>
       <div class="move-grid">
-        <div class="move-step fade-in">
+        <div class="move-step">
           <div class="move-step__letter">M</div>
           <p class="move-step__de">Moment</p>
           <p class="move-step__en">Meet the Moment</p>
           <p class="move-step__text">Wahrnehmen, welche Muster, Gewohnheiten und Zustände das eigene Handeln prägen.</p>
         </div>
-        <div class="move-step fade-in">
+        <div class="move-step">
           <div class="move-step__letter">O</div>
           <p class="move-step__de">Orientierung</p>
           <p class="move-step__en">Orient Your Energy</p>
           <p class="move-step__text">Klarheit gewinnen, wohin Energie und Aufmerksamkeit ausgerichtet werden sollen.</p>
         </div>
-        <div class="move-step fade-in">
+        <div class="move-step">
           <div class="move-step__letter">V</div>
           <p class="move-step__de">Veränderung</p>
           <p class="move-step__en">Vitalize Through Movement</p>
           <p class="move-step__text">Neue Handlungsmöglichkeiten durch Bewegung und Erfahrung körperlich erlebbar machen.</p>
         </div>
-        <div class="move-step fade-in">
+        <div class="move-step">
           <div class="move-step__letter">E</div>
           <p class="move-step__de">Erfahrung</p>
           <p class="move-step__en">Embody the Decision</p>
           <p class="move-step__text">Eine Entscheidung in konkretes Handeln übersetzen und durch Wiederholung zur gelebten Praxis machen.</p>
         </div>
       </div>
-      <p class="move-flow fade-in">Bewusstsein → Ausrichtung → Verkörperung → Handlung</p>
+      <p class="move-flow">Bewusstsein → Ausrichtung → Verkörperung → Handlung</p>
     </div>
   </section>
 
   <!-- FUNDAMENT -->
   <section class="section">
     <div class="container">
-      <div class="section__header fade-in">
+      <div class="section__header">
         <h2 class="section__headline">Fundament</h2>
         <p class="section__subline">Meine Arbeit verbindet Bühne, Sport und Wissenschaft.</p>
       </div>
       <div class="card-grid">
-        <div class="card fade-in">
-          <span class="card__label">Profitanz</span>
-          <h3 class="card__title">Zwölf Jahre international</h3>
-          <p class="card__text">WM-Finale 2015 im Formationstanz, mehrere EM-Finali seit 2011 – die Schule für Präsenz, Timing und Wirkung unter Druck.</p>
+        <div class="card">
+          <h3 class="card__title">Zwölf Jahre Profitanz, international</h3>
+          <p class="card__text">WM-Finale 2015 im Formationstanz, mehrere EM-Finali seit 2011. Meine Schule für Präsenz, Timing und Wirkung unter Druck.</p>
         </div>
-        <div class="card fade-in">
-          <span class="card__label">Wissenschaft</span>
+        <div class="card">
           <h3 class="card__title">Sportwissenschaft &amp; Mentaltraining</h3>
           <p class="card__text">Master in Sportwissenschaft, Diplom im Mentaltraining und staatlich geprüfter Trainer für Tanz und Leichtathletik.</p>
         </div>
-        <div class="card fade-in">
-          <span class="card__label">Bühne</span>
-          <h3 class="card__title">Über 25 Jahre Performance</h3>
-          <p class="card__text">Kongresse, Unternehmensveranstaltungen und Leadership-Formate in DE, CH und AT – vor Publikum von wenigen Dutzend bis zu 1.500 Menschen.</p>
+        <div class="card">
+          <h3 class="card__title">Über 25 Jahre auf der Bühne</h3>
+          <p class="card__text">Kongresse, Unternehmensveranstaltungen und Leadership-Formate in DE, CH und AT, vor Publikum von wenigen Dutzend bis zu 1.500 Menschen.</p>
         </div>
       </div>
     </div>
@@ -165,11 +145,11 @@
   <!-- SPORT & TANZ (Logos von der Startseite hierher verlegt) -->
   <section class="section" id="sport-tanz" style="padding-top: 0;">
     <div class="container">
-      <div class="section__header fade-in">
+      <div class="section__header">
         <h2 class="section__headline">Wurzeln in Sport und Tanz</h2>
         <p class="section__subline">Verbände und Veranstalter aus Sport und Tanz, mit denen ich gearbeitet habe.</p>
       </div>
-      <div class="logo-wall fade-in">
+      <div class="logo-wall">
         <a href="https://www.fitsportaustria.at/main.asp?VID=1&kat1=94&kat2=666" target="_blank" rel="noopener" title="Fit Sport Austria"><img src="../img/logos/fitsportaustria.png" alt="Fit Sport Austria" loading="lazy"></a>
         <a href="https://www.sportunion.at" target="_blank" rel="noopener" title="SPORTUNION"><img src="../img/logos/sportunion.png" alt="SPORTUNION" loading="lazy"></a>
         <a href="https://www.askoe.at" target="_blank" rel="noopener" title="ASKÖ"><img src="../img/logos/askoe.png" alt="ASKÖ" loading="lazy"></a>
@@ -186,23 +166,20 @@
   <!-- KEYNOTES AUF EINEN BLICK -->
   <section class="section section--light">
     <div class="container">
-      <div class="section__header fade-in">
+      <div class="section__header">
         <h2 class="section__headline">Keynotes auf einen Blick</h2>
       </div>
       <div class="card-grid">
-        <div class="card fade-in">
-          <span class="card__label">Sprachen</span>
+        <div class="card">
           <h3 class="card__title">Deutsch &amp; Englisch</h3>
           <p class="card__text">Alle drei Signature Keynotes in beiden Sprachen.</p>
         </div>
-        <div class="card fade-in">
-          <span class="card__label">Dauer</span>
+        <div class="card">
           <h3 class="card__title">45–60 Minuten</h3>
           <p class="card__text">Kürzere Fassungen auf Anfrage. Kompaktformat The One Move: 20–30 Minuten.</p>
         </div>
-        <div class="card fade-in">
-          <span class="card__label">Themen</span>
-          <h3 class="card__title">Selbstführung · Führung · Veränderung</h3>
+        <div class="card">
+          <h3 class="card__title">Selbstführung, Führung, Veränderung</h3>
           <p class="card__text">Bewegung, Präsenz und Verbindung als Methode.</p>
         </div>
       </div>
@@ -215,18 +192,18 @@
   <!-- WAS BLEIBT -->
   <section class="section">
     <div class="container container--text" style="text-align: center;">
-      <div class="fade-in">
+      <div >
         <h2 class="section__headline">Was bleibt</h2>
         <div class="text-block" style="margin: 0 auto;">
           <p>Ein Publikum, das nicht nur bewegt nach Hause geht, sondern mit einem konkreten nächsten Schritt.</p>
         </div>
-        <p class="statement statement--center">&bdquo;Ein bedeutungsvoller Schritt kann die Richtung von allem verändern, was danach kommt.&ldquo;</p>
+        <p class="quote-line quote-line--center">&bdquo;Ein bedeutungsvoller Schritt kann die Richtung von allem verändern, was danach kommt.&ldquo;</p>
       </div>
     </div>
   </section>
 
   <section class="cta-section">
-    <div class="container fade-in">
+    <div class="container">
       <h2>Lassen Sie uns gemeinsam Bewegung gestalten.</h2>
       <p>Erzählen Sie mir von Ihrer Veranstaltung und Ihrem Ziel – ich melde mich innerhalb von 24 Stunden.</p>
       <div class="btn-group" style="justify-content: center;">
@@ -235,24 +212,47 @@
     </div>
   </section>
 
+  </main>
+
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-inner">
-        <div><div class="footer__brand">Nikolaus Kleemann</div><p class="footer__tagline">The Movement Architect · From Motion to Momentum.</p></div>
-        <div class="footer__links"><a href="podcast.html">Podcast</a><a href="ueber-mich.html">Über mich</a><a href="impressum.html">Impressum</a><a href="agb.html">AGB</a><a href="datenschutz.html">Datenschutz</a>  <button type="button" id="hs_show_banner_button" onClick="(function(){var _hsp = window._hsp = window._hsp || []; _hsp.push(['showBanner']);})()">Cookie-Einstellungen</button>
+      <p class="footer__mast">Nikolaus Kleemann<span>.</span></p>
+      <p class="footer__tagline">The Movement Architect. From Motion to Momentum.</p>
+      <div class="footer-grid">
+        <div>
+          <h3>Kontakt</h3>
+          <a href="#" class="js-mail" data-u="office" data-d="nikolauskleemann.com">office [at] nikolauskleemann.com</a>
+          <a href="#" class="js-wa" data-n="4824343655194" data-pre="WhatsApp ">WhatsApp</a>
+        </div>
+        <div>
+          <h3>Seiten</h3>
+          <a href="keynote-speaker-oesterreich.html">Keynote Speaker Österreich</a>
+          <a href="podcast.html">Podcast</a>
+          <a href="ueber-mich.html">Über mich</a>
+        </div>
+        <div>
+          <h3>Rechtliches</h3>
+          <a href="impressum.html">Impressum</a>
+          <a href="agb.html">AGB</a>
+          <a href="datenschutz.html">Datenschutz</a>
+          <button type="button" id="hs_show_banner_button" onClick="(function(){var _hsp = window._hsp = window._hsp || []; _hsp.push(['showBanner']);})()">Cookie-Einstellungen</button>
         </div>
       </div>
-      <div class="footer__bottom">
-        <span>&copy; 2026 Nikolaus Kleemann. Alle Rechte vorbehalten.</span>
-        <div class="footer__social">
-          <a href="https://open.spotify.com/show/2nxd81wS1pFxsLzvrIv1yI" target="_blank" rel="noopener">Spotify</a>
+      <div class="footer-grid footer__bottom">
+        <div>&copy; 2026 Nikolaus Kleemann</div>
+        <div>
+          <a href="https://open.spotify.com/show/2nxd81wS1pFxsLzvrIv1yI" target="_blank" rel="noopener">Beyond Busy auf Spotify</a>
           <a href="https://podcasts.apple.com/at/podcast/beyond-busy/id1655949628" target="_blank" rel="noopener">Apple Podcasts</a>
           <a href="https://www.youtube.com/@beyondbusy.podcast" target="_blank" rel="noopener">YouTube</a>
         </div>
       </div>
     </div>
   </footer>
-  <script src="../js/main.js"></script>
+    <script src="../js/main.js"></script>
+  <script src="../js/vendor/gsap.min.js" defer></script>
+  <script src="../js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../js/vendor/lenis.min.js" defer></script>
+  <script src="../js/motion.js" defer></script>
   <!-- ProvenExpert ProSeal Widget -->
   <noscript>
   <a href="https://www.provenexpert.com/nikolaus-kleemann-movement-architect/?utm_source=seals&utm_campaign=proseal&utm_medium=profile&utm_content=f2c84d6b-6d9b-487f-a806-2314628479fa" target="_blank" title="Customer reviews & experiences for Nikolaus Kleemann - Movement Architect" class="pe-pro-seal-more-infos" >More info</a>

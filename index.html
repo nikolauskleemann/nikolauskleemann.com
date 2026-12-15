@@ -43,398 +43,229 @@
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <style>
-    section[id] { scroll-margin-top: 90px; }
-
-    /* Hero mit Saal-Bild */
-    .hero--stage { position: relative; min-height: 86vh; display: flex; align-items: center; overflow: hidden; }
-    .hero--stage .hero__bg { position: absolute; inset: 0; background: url('img/photos/hero-saal.jpg') center/cover no-repeat; }
-    .hero--stage .hero__scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(26,35,50,0.94) 0%, rgba(26,35,50,0.80) 42%, rgba(26,35,50,0.32) 100%), linear-gradient(0deg, rgba(26,35,50,0.6) 0%, rgba(26,35,50,0) 45%); }
-    .hero--stage .container { position: relative; z-index: 1; }
-    .hero--stage .hero__headline, .hero--stage .hero__subline { color: #fff; }
-    .hero--stage .hero__eyebrow { color: var(--color-accent); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: var(--fs-small); margin-bottom: var(--space-sm); }
-    .hero--stage .hero__content { max-width: 760px; }
-
-    /* Eyebrow / kleine Label */
-    .eyebrow { color: var(--color-accent); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: var(--fs-small); margin-bottom: var(--space-sm); display: block; }
-
-    /* Stimmen */
-    .highlight-banner { text-align: center; margin-bottom: var(--space-2xl); }
-    .highlight-banner__big { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; line-height: 1.1; color: #fff; }
-    .highlight-banner__big span { color: var(--color-accent); }
-    .quote-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-lg); }
-    .quote-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: var(--radius-md); padding: var(--space-lg); display: flex; flex-direction: column; }
-    .quote-card__text { font-size: var(--fs-body-lg); line-height: 1.5; color: #fff; margin-bottom: var(--space-md); }
-    .quote-card__author { font-weight: 700; color: #fff; }
-    .quote-card__role { font-size: var(--fs-small); color: rgba(255,255,255,0.65); margin-top: 2px; }
-    .quote-card--todo { border-style: dashed; }
-    .quote-card--todo .quote-card__text { color: rgba(255,255,255,0.75); font-style: italic; }
-
-    /* Bühnen */
-    .stage-list { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-sm) var(--space-md); }
-    .stage-chip { font-size: var(--fs-body); font-weight: 600; color: var(--color-primary); background: var(--color-white); border: 1px solid var(--color-gray-200); border-radius: 999px; padding: 0.65rem 1.5rem; box-shadow: var(--shadow-sm); }
-
-    /* Bühnen – Logo-Wand */
-    .logo-wall { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-lg) var(--space-2xl); }
-    .logo-wall a, .logo-wall span.logo-item { display: inline-flex; align-items: center; }
-    .logo-wall img { max-height: 54px; width: auto; filter: grayscale(100%) opacity(0.6); transition: filter .3s ease, transform .3s ease; }
-    .logo-wall a:hover img, .logo-wall img:hover { filter: grayscale(0%) opacity(1); transform: translateY(-2px); }
-
-    /* Über mich Foto */
-    .about-photo { width: 100%; max-width: 380px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); }
-
-    /* Hero – zweiter Claim */
-    .hero--stage .hero__claim { color: rgba(255,255,255,0.85); font-size: var(--fs-body-lg); font-weight: 600; margin-bottom: var(--space-sm); }
-    .hero--stage .btn-group { align-items: center; }
-    .hero--stage .btn--text { color: #fff; margin-left: var(--space-sm); }
-    .hero--stage .btn--text:hover { color: var(--color-accent); }
-
-    /* Statement-Zitat */
-    .statement { font-size: clamp(1.25rem, 2.6vw, 1.6rem); font-weight: 700; line-height: 1.35; color: var(--color-primary); border-left: 4px solid var(--color-accent); padding-left: var(--space-md); margin-top: var(--space-lg); max-width: var(--max-width-text); }
-    .section--dark .statement { color: #fff; }
-
-    /* Signature Keynotes */
-    .keynote-card { display: flex; flex-direction: column; }
-    .keynote-card__no { font-size: 2.4rem; font-weight: 800; color: var(--color-accent); line-height: 1; margin-bottom: var(--space-sm); }
-    .keynote-card .card__title { margin-bottom: 4px; }
-    .keynote-card__sub { font-weight: 600; color: var(--color-gray-700); margin-bottom: var(--space-sm); }
-    .keynote-card__for { margin-top: auto; padding-top: var(--space-sm); border-top: 1px solid var(--color-gray-200); font-size: var(--fs-small); color: var(--color-gray-500); }
-    .keynote-card__for strong { color: var(--color-primary); }
-    .center-actions { display: flex; justify-content: center; }
-
-    /* Stimmen – ProvenExpert */
-    .reviews-link { text-align: center; margin-top: var(--space-xl); }
-    .reviews-link p { color: rgba(255,255,255,0.7); margin-bottom: var(--space-sm); }
-
-    /* Formate – Zusatzzeile */
-    .formats-note { text-align: center; margin-top: var(--space-lg); color: var(--color-gray-700); }
-
-    /* Formular zweispaltig */
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
-    @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
-
-    /* Beweisleiste */
-    .proof-bar { background: var(--color-primary); color: #fff; padding: var(--space-md) 0; }
-    .proof-bar__list { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs) var(--space-xl); list-style: none; margin: 0; padding: 0; font-weight: 600; font-size: var(--fs-small); text-align: center; }
-    .proof-bar__list a { color: #fff; text-decoration: none; }
-    .proof-bar__list a:hover { color: var(--color-accent); }
-    .proof-bar__star { color: var(--color-accent); }
-
-    /* Speaker-Reel (lädt YouTube erst nach Klick) */
-    .reel { position: relative; max-width: 900px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-lg); background: #1a2332; }
-    .reel iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .reel__poster { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; cursor: pointer; background: url('img/photos/keynote-stage.jpg') center/cover no-repeat; }
-    .reel__poster::before { content: ""; position: absolute; inset: 0; background: rgba(26,35,50,0.45); transition: background .3s ease; }
-    .reel__poster:hover::before { background: rgba(26,35,50,0.25); }
-    .reel__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84px; height: 84px; border-radius: 50%; background: var(--color-accent); display: flex; align-items: center; justify-content: center; }
-    .reel__play::after { content: ""; margin-left: 6px; border-style: solid; border-width: 14px 0 14px 24px; border-color: transparent transparent transparent #fff; }
-    .reel__label { position: absolute; left: 0; right: 0; bottom: var(--space-md); text-align: center; color: #fff; font-weight: 700; }
-    .reel-note { text-align: center; font-size: var(--fs-small); color: var(--color-gray-500); margin-top: var(--space-sm); max-width: 640px; margin-left: auto; margin-right: auto; }
-    .reel-note a { color: inherit; }
-
-    /* Stimmen – Kernaussagen */
-    .quote-card__text strong { color: var(--color-accent); font-weight: 700; }
-
-    /* Formate – Zusätze */
-    .extras-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-lg); margin-top: var(--space-xl); }
-    .extra-card { border: 1px dashed var(--color-gray-300, #cfd5de); border-radius: var(--radius-md); padding: var(--space-lg); background: var(--color-white); }
-    .extra-card__label { display: block; font-size: var(--fs-small); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent); margin-bottom: var(--space-xs); }
-    .extra-card h3 { margin-bottom: var(--space-xs); }
-    .extra-card p { color: var(--color-gray-700); margin: 0; }
-
-    /* Bühnen – Zusatzzeilen */
-    .logo-more { text-align: center; margin-top: var(--space-lg); color: var(--color-gray-500); font-size: var(--fs-small); }
-    .logo-more a { color: var(--color-accent); font-weight: 600; }
-
-    /* Formular – Ergänzungen */
-    .form__optional { font-weight: 400; color: var(--color-gray-500); }
-    .form__check { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: var(--fs-small); color: var(--color-gray-700); }
-    .form__check input { width: auto; margin: 0; }
-    .form__privacy { font-size: var(--fs-small); color: var(--color-gray-500); margin-top: var(--space-sm); }
-    .form__privacy a { color: var(--color-accent); }
-    .form-success { display: none; background: #eef7f0; border-left: 4px solid #28a745; border-radius: var(--radius-md); padding: var(--space-md) var(--space-lg); color: var(--color-primary); }
-    .form-success.is-visible { display: block; }
-    .form-success strong { display: block; font-size: var(--fs-body-lg); margin-bottom: 4px; }
-    .direct-contact { margin-top: var(--space-lg); padding: var(--space-md) var(--space-lg); background: var(--color-gray-100, #f4f6f8); border-radius: var(--radius-md); }
-    .direct-contact strong { display: block; color: var(--color-primary); margin-bottom: 4px; }
-    .direct-contact a { color: var(--color-accent); font-weight: 600; white-space: nowrap; }
-    .footer__contact { margin-top: var(--space-xs); font-size: var(--fs-small); }
-    .footer__contact a { color: inherit; }
-    .form__more { margin: var(--space-sm) 0 var(--space-md); border-top: 1px solid var(--color-gray-200); padding-top: var(--space-sm); }
-    .form__more summary { cursor: pointer; font-weight: 600; color: var(--color-primary); padding: 6px 0; list-style: none; }
-    .form__more summary::-webkit-details-marker { display: none; }
-    .form__more summary::before { content: "+"; display: inline-block; width: 1.2em; color: var(--color-accent); font-weight: 800; }
-    .form__more[open] summary::before { content: "\2013"; }
-    .form__more-body { padding-top: var(--space-sm); }
-    /* Zielgruppen-Kacheln */
-    .audience { padding: var(--space-2xl) 0 0; }
-    .audience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-lg); }
-    .audience-card { display: flex; flex-direction: column; background: var(--color-white); border: 1px solid var(--color-gray-200); border-top: 4px solid var(--color-accent); border-radius: var(--radius-md); padding: var(--space-lg); text-decoration: none; color: inherit; transition: transform .3s ease, box-shadow .3s ease; }
-    .audience-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md, 0 8px 24px rgba(26,35,50,0.12)); }
-    .audience-card h3 { margin-bottom: var(--space-xs); color: var(--color-primary); }
-    .audience-card p { color: var(--color-gray-700); margin-bottom: var(--space-md); }
-    .audience-card__link { margin-top: auto; font-weight: 700; color: var(--color-accent); }
-    .podcast-note { margin-top: var(--space-md); padding: var(--space-md); border-left: 4px solid var(--color-accent); background: var(--color-gray-100, #f4f6f8); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
-    .podcast-note p { margin: 0; color: var(--color-gray-700); }
-    .podcast-note a { color: var(--color-accent); font-weight: 600; }
-  </style>
-<style>#hs_show_banner_button{background:none;border:0;padding:0;margin:0;font-family:inherit;font-size:var(--fs-small);color:rgba(255,255,255,0.6);cursor:pointer;}#hs_show_banner_button:hover{color:#fff;}#hs-eu-cookie-confirmation #hs-eu-decline-button{background:#ff5a00!important;color:#fff!important;border:1px solid #ff5a00!important;}</style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/v3.css">
 </head>
 <body>
-
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
   <header class="site-header" id="header">
-    <div class="header-inner">
+    <div class="container header-inner">
       <a href="index.html" class="site-logo">Nikolaus Kleemann<span>.</span></a>
-      <nav class="main-nav" id="mainNav">
+      <nav class="main-nav" id="mainNav" aria-label="Hauptmenü">
         <a href="#keynote">Keynotes</a>
         <a href="#stimmen">Stimmen</a>
         <a href="pages/podcast.html">Podcast</a>
         <a href="pages/ueber-mich.html">Über mich</a>
-        <a href="#anfrage">Anfragen</a>
         <a href="en/" class="lang-switch" hreflang="en" lang="en" title="English version">EN</a>
+        <a href="#anfrage" class="nav-cta">Anfragen</a>
       </nav>
-      <button class="menu-toggle" id="menuToggle" aria-label="Menü">
+      <button class="menu-toggle" id="menuToggle" aria-label="Menü" aria-controls="mainNav">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
+  <main id="inhalt">
   <!-- 1 · HERO -->
-  <section class="hero hero--stage">
-    <div class="hero__bg"></div>
-    <div class="hero__scrim"></div>
-    <div class="container">
-      <div class="hero__content fade-in">
-        <span class="hero__eyebrow">Keynote Speaker für Veränderung &amp; Führung · The Movement Architect</span>
-        <h1 class="hero__headline">Ich spreche nicht nur über Veränderung. Ich bringe Ihr Publikum in Bewegung.</h1>
-        <p class="hero__subline">Interaktive Keynotes, in denen Ihr Publikum Veränderung körperlich erlebt und mit einem konkreten nächsten Schritt nach Hause geht. Für Kongresse, Firmenevents und Leadership-Formate im DACH-Raum und in ganz Europa.</p>
-        <p class="hero__claim">From Motion to Momentum. Von Bewegung zu Wirksamkeit.</p>
-        <div class="btn-group">
+  <section class="hero" data-hero="video" aria-labelledby="hero-title">
+    <div class="hero__photo">
+      <img class="hero__still" src="img/photos/hero-saal.jpg" alt="Nikolaus Kleemann auf der Bühne, der ganze Saal steht mit erhobenen Armen" fetchpriority="high">
+      <video class="hero__video" muted loop playsinline preload="none" aria-hidden="true" data-src="media/hero-loop.mp4"></video>
+    </div>
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <h1 id="hero-title">Ich bringe Ihr Publikum in Bewegung.</h1>
+        <p class="lead">Interaktive Keynotes, in denen Ihr Publikum Veränderung körperlich erlebt.</p>
+        <div class="hero__actions">
           <a href="#anfrage" class="btn btn--primary">Verfügbarkeit anfragen</a>
-          <a href="#reel" class="btn btn--outline">Speaker-Reel ansehen</a>
-          <a href="#keynote" class="btn btn--text">Keynotes entdecken</a>
+          <a href="#reel" class="btn btn--ghost">Speaker-Reel ansehen</a>
         </div>
       </div>
+      <div class="hero__proof">
+        <span class="hero__brand">The Movement Architect<span>.</span></span>
+        <a href="https://www.provenexpert.com/nikolaus-kleemann-movement-architect/" target="_blank" rel="noopener"><span class="hero__score"><span class="star" aria-hidden="true">&#9733;</span> <span id="peRating">4,95 von 5 aus 29 Bewertungen</span></span> auf ProvenExpert</a>
+        <span>Vor bis zu 1.500 Teilnehmenden</span>
+        <span>Auf Deutsch und Englisch, im DACH-Raum und europaweit</span>
+      </div>
+      <button type="button" class="hero__pause" hidden aria-pressed="false" data-pause="Video anhalten" data-play="Video abspielen">Video anhalten</button>
     </div>
   </section>
 
-  <!-- 1b · BEWEISLEISTE -->
-  <div class="proof-bar">
+  <!-- 2 · ANLÄSSE -->
+  <section class="section" aria-labelledby="anlass-title">
     <div class="container">
-      <ul class="proof-bar__list">
-        <li><a href="https://www.provenexpert.com/nikolaus-kleemann-movement-architect/" target="_blank" rel="noopener"><span class="proof-bar__star">&#9733;</span> <span id="peRating">4,95 von 5 aus 29 Bewertungen</span> auf ProvenExpert</a></li>
-        <li>Buchbar im DACH-Raum und europaweit</li>
-        <li>Vor bis zu 1.500 Teilnehmenden</li>
-        <li>Keynotes auf Deutsch und Englisch</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- 1c · ZIELGRUPPEN -->
-  <section class="audience">
-    <div class="container">
-      <div class="audience-grid">
-        <a href="#keynote" class="audience-card fade-in">
-          <h3>Für Kongresse &amp; Konferenzen</h3>
+      <div class="head">
+        <h2 id="anlass-title">Für welchen Anlass?</h2>
+        <p class="lead">Für Kongresse, Firmenevents und Leadership-Formate im DACH-Raum und in ganz Europa.</p>
+      </div>
+      <div class="occasions">
+        <a href="#keynote" class="occasion">
+          <div class="occasion__img"><img src="img/photos/speaker-2.jpg" alt="Nikolaus Kleemann auf einer Kongressbühne" loading="lazy"></div>
+          <h3>Kongresse und Konferenzen</h3>
           <p>Ein Opener oder Programmhöhepunkt, bei dem Ihr Publikum aufsteht, mitmacht und mit einem konkreten nächsten Schritt in die Sessions geht.</p>
-          <span class="audience-card__link">The Power of One Move &rarr;</span>
+          <span class="occasion__go">The Power of One Move</span>
         </a>
-        <a href="#keynote" class="audience-card fade-in">
-          <h3>Für Unternehmen &amp; Kick-offs</h3>
+        <a href="#keynote" class="occasion">
+          <div class="occasion__img"><img src="img/photos/speaker-3.jpg" alt="Nikolaus Kleemann auf der Bühne vor Publikum" loading="lazy"></div>
+          <h3>Unternehmen und Kick-offs</h3>
           <p>Für Kick-offs, Change-Programme und Führungskräftetagungen: Veränderung, die nicht nur angekündigt, sondern gemeinsam getragen wird.</p>
-          <span class="audience-card__link">The Choreography of Change &rarr;</span>
+          <span class="occasion__go">The Choreography of Change</span>
         </a>
-        <a href="#anfrage" class="audience-card fade-in">
-          <h3>Für Eventagenturen</h3>
+        <a href="#anfrage" class="occasion">
+          <div class="occasion__img"><img src="img/events/event-2.jpg" alt="Nikolaus Kleemann moderiert gemeinsam mit einer Kollegin eine Gala" loading="lazy"></div>
+          <h3>Eventagenturen</h3>
           <p>Ich arbeite mit Ihrem Briefing, stimme mich mit Moderation und Technik ab und liefere Bio, Fotos und Technik-Infos für Ihr Kundenangebot.</p>
-          <span class="audience-card__link">Verfügbarkeit anfragen &rarr;</span>
+          <span class="occasion__go">Verfügbarkeit anfragen</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- 2 · DIE UMSETZUNGSLÜCKE -->
-  <section class="section">
-    <div class="container container--narrow">
-      <div class="fade-in">
-        <span class="eyebrow">The Momentum Gap</span>
-        <h2 class="section__headline">Nicht jede Bewegung ist Fortschritt.</h2>
-        <div class="text-block">
-          <p>Teams sind ständig beschäftigt und wiederholen trotzdem dieselben Muster. Gute Strategien scheitern selten am Wissen, sondern am Abstand zwischen Erkenntnis und Handlung. Genau dort setzt meine Arbeit an.</p>
-        </div>
-        <p class="statement">&bdquo;Die Welt braucht nicht noch mehr inspirierte Menschen, die stehen bleiben.&ldquo;</p>
-      </div>
+  <!-- 3 · MOMENTUM GAP -->
+  <section class="section section--paper2" aria-labelledby="gap-title">
+    <div class="container statement">
+      <h2 id="gap-title">Nicht jede Bewegung ist Fortschritt.</h2>
+      <p class="statement__body">Teams sind ständig beschäftigt und wiederholen trotzdem dieselben Muster. Gute Strategien scheitern selten am Wissen, sondern am Abstand zwischen Erkenntnis und Handlung. Genau dort setzt meine Arbeit an.</p>
+      <blockquote>&bdquo;Die Welt braucht nicht noch mehr inspirierte Menschen, die stehen bleiben.&ldquo;<footer>From Motion to Momentum. Von Bewegung zu Wirksamkeit.</footer></blockquote>
     </div>
   </section>
 
-  <!-- 2b · SPEAKER-REEL -->
-  <section class="section section--light" id="reel">
+  <!-- 4 · SPEAKER-REEL -->
+  <section class="section" id="reel" aria-labelledby="reel-title">
     <div class="container">
-      <div class="section__header fade-in">
-        <span class="eyebrow">Speaker-Reel</span>
-        <h2 class="section__headline">So fühlt sich das im Saal an.</h2>
+      <div class="head">
+        <h2 id="reel-title">So fühlt sich das im Saal an.</h2>
       </div>
-      <div class="reel fade-in" data-video="BUx7SuTPYFE">
+      <div class="reel" data-video="BUx7SuTPYFE">
         <button type="button" class="reel__poster" aria-label="Speaker-Reel abspielen">
-          <span class="reel__play"></span>
-          <span class="reel__label">Speaker-Reel abspielen</span>
+          <img src="img/photos/keynote-stage.jpg" alt="" loading="lazy">
+          <span class="reel__play">Speaker-Reel abspielen</span>
         </button>
       </div>
-      <p class="reel-note">Mit dem Klick laden Sie das Video von YouTube (Google). Dabei werden Daten an Google übermittelt. Mehr in der <a href="pages/datenschutz.html">Datenschutzerklärung</a>.</p>
+      <p class="reel-note">Mit dem Klick laden Sie das Video von YouTube (Google). Dabei werden Daten an Google übermittelt. Mehr in der <a class="link" href="pages/datenschutz.html">Datenschutzerklärung</a>.</p>
     </div>
   </section>
 
-  <!-- 3 · SIGNATURE KEYNOTES -->
-  <section class="section" id="keynote">
+  <!-- 5 · SIGNATURE KEYNOTES -->
+  <section class="section section--tight on-paper" id="keynote" aria-labelledby="kn-title">
     <div class="container">
-      <div class="section__header fade-in">
-        <span class="eyebrow">Signature Keynotes</span>
-        <h2 class="section__headline">Drei Keynotes. Eine Philosophie.</h2>
-        <p class="section__subline">45–60 Minuten · Impuls, Reflexion und Aktivierung. Kürzere Fassungen auf Anfrage. Auf Deutsch und Englisch.</p>
+      <div class="head">
+        <h2 id="kn-title">Drei Keynotes. Eine Philosophie.</h2>
+        <p class="lead">45 bis 60 Minuten: Impuls, Reflexion und Aktivierung. Kürzere Fassungen auf Anfrage. Auf Deutsch und Englisch.</p>
       </div>
-      <div class="card-grid">
-        <div class="card keynote-card fade-in">
-          <span class="keynote-card__no">01</span>
-          <span class="card__label">Flagship Keynote</span>
-          <h3 class="card__title">The Power of One Move</h3>
-          <p class="keynote-card__sub">Die Kraft eines entscheidenden Schritts</p>
-          <p class="card__text">Warum wir trotz Erkenntnis in vertrauten Mustern bleiben und wie ein bewusst gewählter Schritt eine neue Richtung eröffnet. Ihr Publikum definiert einen konkreten nächsten Schritt.</p>
-          <p class="keynote-card__for"><strong>Für</strong> Konferenzen, ambitionierte Professionals und persönliche Entwicklung</p>
-        </div>
-        <div class="card keynote-card fade-in">
-          <span class="keynote-card__no">02</span>
-          <span class="card__label">Leadership Keynote</span>
-          <h3 class="card__title">The Art of Moving People</h3>
-          <p class="keynote-card__sub">Die Kunst, Menschen zu bewegen</p>
-          <p class="card__text">Führung beginnt bei der Fähigkeit, sich selbst zu führen. Ein Impuls über Präsenz, Verbindung und Führung jenseits von Kontrolle. Ihre Führungskräfte reflektieren ihr eigenes Führungsverhalten.</p>
-          <p class="keynote-card__for"><strong>Für</strong> Unternehmer, Führungskräfte und Leadership-Veranstaltungen</p>
-        </div>
-        <div class="card keynote-card fade-in">
-          <span class="keynote-card__no">03</span>
-          <span class="card__label">Corporate Keynote</span>
-          <h3 class="card__title">The Choreography of Change</h3>
-          <p class="keynote-card__sub">Die Choreografie der Veränderung</p>
-          <p class="card__text">Wie individuelle Entscheidungen auf eine gemeinsame Richtung ausgerichtet werden und Menschen Veränderung aktiv mitgestalten. Jede und jeder formuliert einen Beitrag zur gemeinsamen Ausrichtung.</p>
-          <p class="keynote-card__for"><strong>Für</strong> Unternehmen, Kulturentwicklung und Change Management</p>
-        </div>
-      </div>
-      <div class="btn-group center-actions fade-in">
-        <a href="#anfrage" class="btn btn--primary">Keynote anfragen</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4 · STIMMEN -->
-  <section class="section section--dark" id="stimmen">
-    <div class="container">
-      <div class="highlight-banner fade-in">
-        <span class="eyebrow">Stimmen</span>
-        <p class="highlight-banner__big">Was Veranstalter <span>erleben</span>.</p>
-      </div>
-      <!-- STIMMEN: neue Empfehlung? Eine <div class="quote-card">…</div> kopieren und Text/Name/Rolle ersetzen. -->
-      <div class="quote-grid fade-in">
-        <div class="quote-card">
-          <p class="quote-card__text">&bdquo;Mit viel Charme, Witz und einer mitreissenden Art hat er ein wichtiges Thema praxisnah vermittelt und das Publikum von der ersten bis zur letzten Minute abgeholt. <strong>Seine Keynote war eines der Highlights des Tages.</strong>&ldquo;</p>
-          <div style="margin-top: auto;">
-            <p class="quote-card__author">Karin Hadorn</p>
-            <p class="quote-card__role">PowerPlay Day 2026, Weinfelden (CH)</p>
+      <div class="kn-stage"><ol class="keynotes">
+        <li class="keynote" data-img="img/loop/loop-2.jpg">
+          <div class="keynote__title">
+            <h3>The Power of One Move</h3>
+            <p>Die Kraft eines entscheidenden Schritts</p>
+            <p class="keynote__kind">Flagship Keynote</p>
           </div>
-        </div>
-        <div class="quote-card">
-          <p class="quote-card__text">&bdquo;Die Stimmung in der Halle war fantastisch und die Präsenz von Nik Kleemann auf der Bühne beeindruckend. <strong>Über 400 Teilnehmer:innen</strong> hat er nicht nur Energie, sondern auch ein positives, offenes Mindset mitgegeben.&ldquo;</p>
-          <div style="margin-top: auto;">
-            <p class="quote-card__author">Marianne Sorge-Grace</p>
-            <p class="quote-card__role">Geschäftsführung Mentoring Austria · csrTAG 2023</p>
+          <div class="keynote__body">
+            <p>Warum wir trotz Erkenntnis in vertrauten Mustern bleiben und wie ein bewusst gewählter Schritt eine neue Richtung eröffnet. Ihr Publikum definiert einen konkreten nächsten Schritt.</p>
+            <p class="keynote__for"><strong>Für</strong> Konferenzen, ambitionierte Professionals und persönliche Entwicklung</p>
           </div>
-        </div>
-        <div class="quote-card">
-          <p class="quote-card__text">&bdquo;Er hat den ganzen Saal gerockt – mit viel guter Musik und Bewegung auf allen körperlichen und mentalen Ebenen. <strong>Absolute Empfehlung und einer der Highlights des Tages.</strong> Wir sind wieder alle frisch und bewegt zu unseren Sessions gegangen.&ldquo;</p>
-          <div style="margin-top: auto;">
-            <p class="quote-card__author">Dr. Alexandra Singer</p>
-            <p class="quote-card__role">csrTAG · respACT</p>
+        </li>
+        <li class="keynote" data-img="img/loop/loop-3.jpg">
+          <div class="keynote__title">
+            <h3>The Art of Moving People</h3>
+            <p>Die Kunst, Menschen zu bewegen</p>
+            <p class="keynote__kind">Leadership Keynote</p>
           </div>
-        </div>
-        <div class="quote-card">
-          <p class="quote-card__text">&bdquo;<strong>Großartige Arbeit AUF und HINTER der Bühne, echt großes Kino!</strong> Er hat unsere Gäste mental und körperlich bewegt und unsere Talkgäste professionell im Interview geführt.&ldquo;</p>
-          <div style="margin-top: auto;">
-            <p class="quote-card__author">Philipp Nägele</p>
-            <p class="quote-card__role">Gründer, Mindstyle Festival</p>
+          <div class="keynote__body">
+            <p>Führung beginnt bei der Fähigkeit, sich selbst zu führen. Ein Impuls über Präsenz, Verbindung und Führung jenseits von Kontrolle. Ihre Führungskräfte reflektieren ihr eigenes Führungsverhalten.</p>
+            <p class="keynote__for"><strong>Für</strong> Unternehmer, Führungskräfte und Leadership-Veranstaltungen</p>
           </div>
-        </div>
-        <div class="quote-card">
-          <p class="quote-card__text">&bdquo;<strong>Hoch energetisierend, unterhaltsam und inhaltliche Tiefe in einem.</strong>&ldquo;</p>
-          <div style="margin-top: auto;">
-            <p class="quote-card__author">Anna Horvath</p>
-            <p class="quote-card__role">CEO, Austria&rsquo;s Young and Wild Event FlexCo</p>
+        </li>
+        <li class="keynote" data-img="img/loop/loop-4.jpg">
+          <div class="keynote__title">
+            <h3>The Choreography of Change</h3>
+            <p>Die Choreografie der Veränderung</p>
+            <p class="keynote__kind">Corporate Keynote</p>
           </div>
-        </div>
-      </div>
-      <div class="reviews-link fade-in">
-        <p>Alle Bewertungen, unabhängig gesammelt:</p>
-        <a href="https://www.provenexpert.com/nikolaus-kleemann-movement-architect/" target="_blank" rel="noopener" class="btn btn--outline">Bewertungen auf ProvenExpert</a>
+          <div class="keynote__body">
+            <p>Wie individuelle Entscheidungen auf eine gemeinsame Richtung ausgerichtet werden und Menschen Veränderung aktiv mitgestalten. Jede und jeder formuliert einen Beitrag zur gemeinsamen Ausrichtung.</p>
+            <p class="keynote__for"><strong>Für</strong> Unternehmen, Kulturentwicklung und Change Management</p>
+          </div>
+        </li>
+      </ol></div>
+      <div class="keynotes-foot">
+                <a href="#anfrage" class="btn btn--primary">Keynote anfragen</a>
       </div>
     </div>
   </section>
 
-  <!-- 5 · BÜHNEN -->
-  <section class="section" id="buehnen">
+  <!-- 6 · STIMMEN + BÜHNEN -->
+  <section class="section section--ink" id="stimmen" aria-labelledby="stimmen-title">
     <div class="container">
-      <div class="section__header fade-in">
-        <span class="eyebrow">Bühnen &amp; Referenzen</span>
-        <h2 class="section__headline">Veranstalter, die mit mir gearbeitet haben</h2>
-        <p class="section__subline">Keynotes und Workshops für Kongresse, Unternehmen und Verbände, auf Wunsch mit Moderation.</p>
+      <h2 id="stimmen-title" class="visually-hidden">Was Veranstalter erleben</h2>
+      <blockquote class="voice-lead">
+        <p>&bdquo;Großartige Arbeit AUF und HINTER der Bühne, echt großes Kino!&ldquo;</p>
+        <footer><strong>Philipp Nägele</strong>, Gründer, Mindstyle Festival</footer>
+      </blockquote>
+      <!-- STIMMEN: neue Empfehlung? Ein <blockquote class="voice">…</blockquote> kopieren und Text/Name/Rolle ersetzen. -->
+      <div class="voices">
+        <blockquote class="voice">
+          <p>&bdquo;Mit viel Charme, Witz und einer mitreissenden Art hat er ein wichtiges Thema praxisnah vermittelt und das Publikum von der ersten bis zur letzten Minute abgeholt. <strong>Seine Keynote war eines der Highlights des Tages.</strong>&ldquo;</p>
+          <footer><strong>Karin Hadorn</strong>PowerPlay Day 2026, Weinfelden (CH)</footer>
+        </blockquote>
+        <blockquote class="voice">
+          <p>&bdquo;Die Stimmung in der Halle war fantastisch und die Präsenz von Nik Kleemann auf der Bühne beeindruckend. <strong>Über 400 Teilnehmer:innen</strong> hat er nicht nur Energie, sondern auch ein positives, offenes Mindset mitgegeben.&ldquo;</p>
+          <footer><strong>Marianne Sorge-Grace</strong>Geschäftsführung Mentoring Austria, csrTAG 2023</footer>
+        </blockquote>
+        <blockquote class="voice">
+          <p>&bdquo;Er hat den ganzen Saal gerockt – mit viel guter Musik und Bewegung auf allen körperlichen und mentalen Ebenen. <strong>Absolute Empfehlung und einer der Highlights des Tages.</strong> Wir sind wieder alle frisch und bewegt zu unseren Sessions gegangen.&ldquo;</p>
+          <footer><strong>Dr. Alexandra Singer</strong>csrTAG, respACT</footer>
+        </blockquote>
+        <blockquote class="voice">
+          <p>&bdquo;<strong>Hoch energetisierend, unterhaltsam und inhaltliche Tiefe in einem.</strong>&ldquo;</p>
+          <footer><strong>Anna Horvath</strong>CEO, Austria&rsquo;s Young and Wild Event FlexCo</footer>
+        </blockquote>
       </div>
-      <!-- BÜHNEN: Logo verlinken = <a href="URL" target="_blank" rel="noopener">…</a>; ohne Link = <span class="logo-item">…</span> -->
-      <div class="logo-wall fade-in">
-        <a href="https://www.austrian-standards.at" target="_blank" rel="noopener" title="Austrian Standards"><img src="img/logos/austrianstandards.png" alt="Austrian Standards" loading="lazy"></a>
-        <a href="https://www.respact.at" target="_blank" rel="noopener" title="respACT"><img src="img/logos/respact.png" alt="respACT" loading="lazy"></a>
-        <a href="https://www.svs.at" target="_blank" rel="noopener" title="SVS"><img src="img/logos/svs.png" alt="SVS" loading="lazy"></a>
-        <a href="https://www.hilton.com" target="_blank" rel="noopener" title="Hilton"><img src="img/logos/hilton.png" alt="Hilton" loading="lazy"></a>
-        <a href="https://www.fit2work.at" target="_blank" rel="noopener" title="fit2work"><img src="img/logos/fit2work.png" alt="fit2work" loading="lazy"></a>
-        <a href="https://jciuk.ch/" target="_blank" rel="noopener" title="JCI Untersee-Kreuzlingen"><img src="img/logos/jci.png" alt="JCI Untersee-Kreuzlingen" loading="lazy"></a>
-        <a href="https://mindstyle.world" target="_blank" rel="noopener" title="MINDSTYLE.WORLD"><img src="img/logos/mindstyleworld.png" alt="MINDSTYLE.WORLD" loading="lazy"></a>
-        <a href="https://ayw.at/" target="_blank" rel="noopener" title="Austria's Young and Wild"><img src="img/logos/ayw.png" alt="Austria's Young and Wild" loading="lazy"></a>
-        <a href="https://www.easystaff.at/" target="_blank" rel="noopener" title="easystaff"><img src="img/logos/easystaff.png" alt="easystaff" loading="lazy"></a>
+      <div class="voices-foot">
+        <span>Alle Bewertungen, unabhängig gesammelt:</span>
+        <a href="https://www.provenexpert.com/nikolaus-kleemann-movement-architect/" target="_blank" rel="noopener" class="btn btn--ghost">Bewertungen auf ProvenExpert</a>
       </div>
-      <p class="logo-more fade-in">Dazu Bühnen in Sport und Tanz: <a href="pages/ueber-mich.html#sport-tanz">mehr auf &bdquo;Über mich&ldquo;</a></p>
+      <div class="logo-row" id="buehnen">
+        <h3>Veranstalter, die mit mir gearbeitet haben</h3>
+        <div class="logo-wall">
+          <a href="https://www.austrian-standards.at" target="_blank" rel="noopener" title="Austrian Standards"><img src="img/logos/austrianstandards.png" alt="Austrian Standards" loading="lazy"></a>
+          <a href="https://www.respact.at" target="_blank" rel="noopener" title="respACT"><img src="img/logos/respact.png" alt="respACT" loading="lazy"></a>
+          <a href="https://www.svs.at" target="_blank" rel="noopener" title="SVS"><img src="img/logos/svs.png" alt="SVS" loading="lazy"></a>
+          <a href="https://www.hilton.com" target="_blank" rel="noopener" title="Hilton"><img src="img/logos/hilton.png" alt="Hilton" loading="lazy"></a>
+          <a href="https://www.fit2work.at" target="_blank" rel="noopener" title="fit2work"><img src="img/logos/fit2work.png" alt="fit2work" loading="lazy"></a>
+          <a href="https://jciuk.ch/" target="_blank" rel="noopener" title="JCI Untersee-Kreuzlingen"><img src="img/logos/jci.png" alt="JCI Untersee-Kreuzlingen" loading="lazy"></a>
+          <a href="https://mindstyle.world" target="_blank" rel="noopener" title="MINDSTYLE.WORLD"><img src="img/logos/mindstyleworld.png" alt="MINDSTYLE.WORLD" loading="lazy"></a>
+          <a href="https://ayw.at/" target="_blank" rel="noopener" title="Austria's Young and Wild"><img src="img/logos/ayw.png" alt="Austria's Young and Wild" loading="lazy"></a>
+          <a href="https://www.easystaff.at/" target="_blank" rel="noopener" title="easystaff"><img src="img/logos/easystaff.png" alt="easystaff" loading="lazy"></a>
+        </div>
+        <p class="logo-more">Keynotes und Workshops für Kongresse, Unternehmen und Verbände, auf Wunsch mit Moderation. Dazu Bühnen in Sport und Tanz: <a href="pages/ueber-mich.html#sport-tanz">mehr auf &bdquo;Über mich&ldquo;</a></p>
+      </div>
     </div>
   </section>
 
-  <!-- 6 · FORMATE -->
-  <section class="section section--light" id="formate">
+  <!-- 7 · FORMATE -->
+  <section class="section section--paper2" id="formate" aria-labelledby="formate-title">
     <div class="container">
-      <div class="section__header fade-in">
-        <span class="eyebrow">Formate</span>
-        <h2 class="section__headline">Vom Impuls zur Umsetzung.</h2>
-        <p class="section__subline">Jedes Format wird auf Zielsetzung, Publikum und Kontext abgestimmt.</p>
+      <div class="head">
+        <h2 id="formate-title">Vom Impuls zur Umsetzung.</h2>
+        <p class="lead">Jedes Format wird auf Zielsetzung, Publikum und Kontext abgestimmt.</p>
       </div>
-      <div class="card-grid">
-        <div class="card fade-in">
-          <span class="card__label">Signature Keynote</span>
-          <h3 class="card__title">45–60 Minuten</h3>
-          <p class="card__text">Eine der drei Keynotes: Inspiration, Selbstreflexion und die Aktivierung einer konkreten Handlung. Kürzere Fassungen auf Anfrage.</p>
-        </div>
-        <div class="card fade-in">
-          <span class="card__label">The One Move</span>
-          <h3 class="card__title">20–30 Minuten</h3>
-          <p class="card__text">Der kompakte interaktive Impuls: innehalten, Richtung wählen und eine konkrete Handlung für die nächsten 24 Stunden festhalten.</p>
-        </div>
-        <div class="card fade-in">
-          <span class="card__label">Leadership-Workshop</span>
-          <h3 class="card__title">60–90 Minuten</h3>
-          <p class="card__text">Präsenz und Selbstführung durch zugängliche Bewegungsübungen, Reflexion und Transfer in konkrete Führungssituationen.</p>
-        </div>
-      </div>
-      <div class="extras-grid">
-        <div class="extra-card fade-in">
-          <span class="extra-card__label">Zusätzlich buchbar</span>
+      <table class="formats">
+        <thead><tr><th scope="col">Format</th><th scope="col">Dauer</th><th scope="col">Was passiert</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Signature Keynote</th><td class="num">45–60 Min.</td><td>Eine der drei Keynotes: Inspiration, Selbstreflexion und die Aktivierung einer konkreten Handlung. Kürzere Fassungen auf Anfrage.</td></tr>
+          <tr><th scope="row">The One Move</th><td class="num">20–30 Min.</td><td>Der kompakte interaktive Impuls: innehalten, Richtung wählen und eine konkrete Handlung für die nächsten 24 Stunden festhalten.</td></tr>
+          <tr><th scope="row">Leadership-Workshop</th><td class="num">60–90 Min.</td><td>Präsenz und Selbstführung durch zugängliche Bewegungsübungen, Reflexion und Transfer in konkrete Führungssituationen.</td></tr>
+        </tbody>
+      </table>
+      <div class="extras">
+        <div class="extra">
+          <span class="extra__kind">Zusätzlich buchbar</span>
           <h3>Moderation</h3>
           <p>Ich führe durch Ihr Programm, interviewe Ihre Talkgäste und halte die Energie im Saal vom ersten bis zum letzten Programmpunkt. Gerne in Kombination mit einer Keynote.</p>
         </div>
-        <div class="extra-card fade-in">
-          <span class="extra-card__label">Über den Tag hinaus</span>
+        <div class="extra">
+          <span class="extra__kind">Über den Tag hinaus</span>
           <h3>Wirkung, die bleibt</h3>
           <p>Damit aus dem Impuls Umsetzung wird: The MOVE Lab (2–4 Stunden) zur Vertiefung und eine Begleitung über 90 Tage. Details auf Anfrage.</p>
         </div>
@@ -442,32 +273,25 @@
     </div>
   </section>
 
-  <!-- 7 · ÜBER MICH & ANFRAGE -->
-  <section class="section" id="anfrage">
-    <div class="container">
-      <div class="two-col" style="align-items: start;">
-        <div class="fade-in">
-          <span class="eyebrow">Über mich</span>
-          <h2 class="section__headline">Vom Parkett auf die Bühne.</h2>
-          <div style="display: flex; justify-content: center; margin: var(--space-md) 0 var(--space-lg);">
-            <img class="about-photo" src="img/photos/portrait-3.jpg" alt="Nikolaus Kleemann">
-          </div>
-          <div class="text-block">
-            <p>Zwölf Jahre als Profitänzer und über 25 Jahre Bühnen- und Performance-Erfahrung haben mich gelehrt, im entscheidenden Moment präsent zu sein und Leistung abzurufen. Heute übersetze ich die Prinzipien von Tanz und Performance mit der MOVE-Methode in erlebbare Impulse für Führung und Veränderung.</p>
-          </div>
-          <div class="podcast-note">
-            <p>Außerdem bin ich Gastgeber von <strong>Beyond Busy</strong>, meinem Podcast über Führung in anspruchsvollen Situationen. <a href="pages/podcast.html">Reinhören &rarr;</a></p>
-          </div>
-          <a href="pages/ueber-mich.html" class="btn btn--text" style="margin-top: var(--space-sm);">Mehr über mich</a>
+  <!-- 8 · ÜBER MICH & ANFRAGE -->
+  <section class="section" id="anfrage" aria-labelledby="anfrage-title">
+    <div class="container about">
+      <div class="about__photo">
+        <img src="img/photos/portrait-3.jpg" alt="Nikolaus Kleemann" loading="lazy">
+        <div class="about__text">
+          <h2>Vom Parkett auf die Bühne.</h2>
+          <p>Zwölf Jahre als Profitänzer und über 25 Jahre Bühnen- und Performance-Erfahrung haben mich gelehrt, im entscheidenden Moment präsent zu sein und Leistung abzurufen. Heute übersetze ich die Prinzipien von Tanz und Performance mit der MOVE-Methode in erlebbare Impulse für Führung und Veränderung.</p>
+          <p>Außerdem bin ich Gastgeber von <strong>Beyond Busy</strong>, meinem Podcast über Führung in anspruchsvollen Situationen. <a class="link" href="pages/podcast.html">Zum Podcast</a></p>
+          <p><a class="link" href="pages/ueber-mich.html">Mehr über mich</a></p>
         </div>
-
-        <div class="fade-in">
-          <h3 style="margin-bottom: var(--space-md);">Verfügbarkeit anfragen</h3>
-          <p style="color: var(--color-gray-700); margin-bottom: var(--space-lg);">Erzählen Sie mir von Ihrer Veranstaltung und Ihrem Ziel – ich melde mich innerhalb von 24 Stunden.</p>
-          <div class="form-success" id="formSuccess" role="status" aria-live="polite" tabindex="-1">
-            <strong>Danke für Ihre Anfrage!</strong>
-            Ich melde mich innerhalb von 24 Stunden persönlich bei Ihnen. Wenn es eilt: <a href="#" class="js-wa" data-n="4824343655194" data-pre="WhatsApp ">WhatsApp</a>.
-          </div>
+      </div>
+      <div class="enquiry">
+        <h2 id="anfrage-title">Verfügbarkeit anfragen</h2>
+        <p class="lead">Erzählen Sie mir von Ihrer Veranstaltung und Ihrem Ziel. Ich melde mich innerhalb von 24 Stunden.</p>
+        <div class="form-success" id="formSuccess" role="status" aria-live="polite" tabindex="-1">
+          <strong>Danke für Ihre Anfrage!</strong>
+          Ich melde mich innerhalb von 24 Stunden persönlich bei Ihnen. Wenn es eilt: <a href="#" class="js-wa" data-n="4824343655194" data-pre="WhatsApp ">WhatsApp</a>.
+        </div>
           <form class="form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
             <input type="hidden" name="access_key" value="79c16aba-a1d9-48fd-9abf-5769bbb40047">
             <input type="hidden" name="subject" value="Neue Anfrage über nikolauskleemann.com">
@@ -567,37 +391,44 @@
             <button type="submit" class="btn btn--primary">Anfrage senden</button>
             <p class="form__privacy">Ihre Angaben verwende ich nur zur Bearbeitung Ihrer Anfrage. Mehr in der <a href="pages/datenschutz.html">Datenschutzerklärung</a>.</p>
           </form>
-          <div class="direct-contact">
-            <strong>Lieber direkt?</strong>
-            Mail an <a href="#" class="js-mail" data-u="office" data-d="nikolauskleemann.com">office [at] nikolauskleemann.com</a> oder WhatsApp an <a href="#" class="js-wa" data-n="4824343655194">WhatsApp</a>. Ich melde mich innerhalb von 24 Stunden.
-          </div>
+
+        <div class="direct-contact">
+          <strong>Lieber direkt?</strong>
+          Mail an <a href="#" class="js-mail" data-u="office" data-d="nikolauskleemann.com">office [at] nikolauskleemann.com</a> oder WhatsApp an <a href="#" class="js-wa" data-n="4824343655194">WhatsApp</a>. Ich melde mich innerhalb von 24 Stunden.
         </div>
       </div>
     </div>
   </section>
+  </main>
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-inner">
+      <p class="footer__mast">Nikolaus Kleemann<span>.</span></p>
+      <p class="footer__tagline">The Movement Architect. From Motion to Momentum.</p>
+      <div class="footer-grid">
         <div>
-          <div class="footer__brand">Nikolaus Kleemann</div>
-          <p class="footer__tagline">The Movement Architect · From Motion to Momentum.</p>
-          <p class="footer__contact"><a href="#" class="js-mail" data-u="office" data-d="nikolauskleemann.com">office [at] nikolauskleemann.com</a> · <a href="#" class="js-wa" data-n="4824343655194" data-pre="WhatsApp ">WhatsApp</a></p>
+          <h3>Kontakt</h3>
+          <a href="#" class="js-mail" data-u="office" data-d="nikolauskleemann.com">office [at] nikolauskleemann.com</a>
+          <a href="#" class="js-wa" data-n="4824343655194" data-pre="WhatsApp ">WhatsApp</a>
         </div>
-        <div class="footer__links">
+        <div>
+          <h3>Seiten</h3>
           <a href="pages/keynote-speaker-oesterreich.html">Keynote Speaker Österreich</a>
           <a href="pages/podcast.html">Podcast</a>
           <a href="pages/ueber-mich.html">Über mich</a>
+        </div>
+        <div>
+          <h3>Rechtliches</h3>
           <a href="pages/impressum.html">Impressum</a>
           <a href="pages/agb.html">AGB</a>
           <a href="pages/datenschutz.html">Datenschutz</a>
           <button type="button" id="hs_show_banner_button" onClick="(function(){var _hsp = window._hsp = window._hsp || []; _hsp.push(['showBanner']);})()">Cookie-Einstellungen</button>
         </div>
       </div>
-      <div class="footer__bottom">
-        <span>&copy; 2026 Nikolaus Kleemann. Alle Rechte vorbehalten.</span>
-        <div class="footer__social">
-          <a href="https://open.spotify.com/show/2nxd81wS1pFxsLzvrIv1yI" target="_blank" rel="noopener">Spotify</a>
+      <div class="footer-grid footer__bottom">
+        <div>&copy; 2026 Nikolaus Kleemann</div>
+        <div>
+          <a href="https://open.spotify.com/show/2nxd81wS1pFxsLzvrIv1yI" target="_blank" rel="noopener">Beyond Busy auf Spotify</a>
           <a href="https://podcasts.apple.com/at/podcast/beyond-busy/id1655949628" target="_blank" rel="noopener">Apple Podcasts</a>
           <a href="https://www.youtube.com/@beyondbusy.podcast" target="_blank" rel="noopener">YouTube</a>
         </div>
@@ -606,6 +437,11 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/SplitText.min.js" defer></script>
+  <script src="js/vendor/lenis.min.js" defer></script>
+  <script src="js/motion.js" defer></script>
   <!-- ProvenExpert ProSeal Widget -->
   <noscript>
   <a href="https://www.provenexpert.com/nikolaus-kleemann-movement-architect/?utm_source=seals&utm_campaign=proseal&utm_medium=profile&utm_content=f2c84d6b-6d9b-487f-a806-2314628479fa" target="_blank" title="Customer reviews & experiences for Nikolaus Kleemann - Movement Architect" class="pe-pro-seal-more-infos" >More info</a>
@@ -637,3 +473,4 @@
   <!-- End of HubSpot Embed Code -->
 </body>
 </html>
+
