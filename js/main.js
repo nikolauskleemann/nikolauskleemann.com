@@ -114,6 +114,34 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // --- ProvenExpert: Bewertung in der Beweisleiste live aus dem Siegel übernehmen ---
+  // Das Siegel (proseal-v2.js) lädt die aktuellen Werte von ProvenExpert, ganz ohne API-Schlüssel.
+  // Klappt das nicht (z. B. Werbeblocker), bleibt der fest eingetragene Stand im HTML stehen.
+  const peRating = document.getElementById('peRating');
+  if (peRating && 'MutationObserver' in window) {
+    const peEN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+    const readSeal = () => {
+      const scoreEl = document.querySelector('.pe-scoreText');
+      const countEl = document.querySelector('.pe-front-coloredBar, .pe-mobileBar');
+      if (!scoreEl || !countEl) return false;
+      const s = (scoreEl.textContent.match(/(\d+[.,]\d+)/) || [])[1];
+      const n = parseInt((countEl.textContent.match(/(\d+)/) || [])[1], 10);
+      const v = s ? parseFloat(s.replace(',', '.')) : NaN;
+      if (!(v > 0 && v <= 5) || !(n > 0)) return false;
+      let f = v.toFixed(2);
+      if (f.endsWith('0')) f = f.slice(0, -1);
+      peRating.textContent = peEN
+        ? f + ' out of 5 from ' + n + ' reviews'
+        : f.replace('.', ',') + ' von 5 aus ' + n + ' Bewertungen';
+      return true;
+    };
+    if (!readSeal()) {
+      const peObs = new MutationObserver(() => { if (readSeal()) peObs.disconnect(); });
+      peObs.observe(document.body, { childList: true, subtree: true });
+      setTimeout(() => peObs.disconnect(), 20000);
+    }
+  }
+
   // --- Mail/WhatsApp erst im Browser zusammensetzen (Schutz vor Spam-Crawlern) ---
   document.querySelectorAll('a.js-mail').forEach(a => {
     const addr = a.dataset.u + '@' + a.dataset.d;
